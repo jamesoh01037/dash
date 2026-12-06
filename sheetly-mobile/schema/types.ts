@@ -210,6 +210,14 @@ export interface NormalizedEmail {
   value: string;
   domain: string;
   classification: EmailDomainClass;
+  inferred_website?: string | null;
+  subdomain_hint?: string | null;
+  role_hint?: string | null;
+  inferred_name_hint?: {
+    given: string;
+    family: string;
+    formatted: string;
+  } | null;
 }
 
 export interface NormalizedContactOutput {
@@ -225,6 +233,7 @@ export interface NormalizedContactOutput {
   company: string | null;
   department: string | null;
   job_title: string | null;
+  website?: string | null;
   phones: NormalizedPhone[];
   emails: NormalizedEmail[];
   notes: string | null;

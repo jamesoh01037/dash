@@ -130,8 +130,52 @@ class TestDomainEnrichmentCache(unittest.TestCase):
 
             self.assertEqual(r2["company"], "Acme Robotics")
             self.assertEqual(r2["job_title"], "CTO")
+            self.assertEqual(r2["website"], "https://acme-robotics.ai")
             self.assertEqual(r2["meta"]["confidence"], "medium")  # <title> only -> needs_review
             self.assertTrue(r2["meta"]["needs_review"])
+
+    def test_business_email_intelligence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite")
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache)
+
+            req = {
+                "request_id": "req_email_intel",
+                "default_country_code": "KR",
+                "contacts": [
+                    {
+                        "id": "em_01",
+                        "display_name": "김민수",
+                        "emails": [{"value": "minsu.kim@cloud.google.com"}],
+                    },
+                    {
+                        "id": "em_02",
+                        "display_name": "이영호",
+                        "emails": [{"value": "ceo@newstartup.co.kr"}],
+                    },
+                    {
+                        "id": "em_03",
+                        "display_name": "홍길동",
+                        "emails": [{"value": "gildong@gmail.com"}],
+                    },
+                ],
+            }
+            res = engine.normalize_batch(req, mode="deterministic")
+            r1, r2, r3 = res["results"]
+
+            # 1) Subdomain + root domain match + website + local-part English name hint
+            self.assertEqual(r1["company"], "구글")
+            self.assertEqual(r1["department"], "Cloud")
+            self.assertEqual(r1["website"], "https://google.com")
+            self.assertEqual(r1["emails"][0]["inferred_name_hint"]["formatted"], "Minsu Kim")
+
+            # 2) Role-based local part ('ceo@') -> job_title + website
+            self.assertEqual(r2["job_title"], "CEO")
+            self.assertEqual(r2["website"], "https://newstartup.co.kr")
+
+            # 3) Free personal email -> no website inferred
+            self.assertIsNone(r3["website"])
+            self.assertIsNone(r3["emails"][0]["subdomain_hint"])
 
 
 if __name__ == "__main__":

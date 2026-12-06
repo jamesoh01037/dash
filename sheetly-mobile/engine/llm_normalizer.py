@@ -114,6 +114,21 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
 
     remaining = [t for t in item["tokens"] if norm_key(t) not in consumed]
 
+    # Extract inferred website, subdomain department hint, and local-part hints from corporate emails
+    inferred_website = raw.get("website") or None
+    email_subdomain_hint = None
+    email_role_hint = None
+    email_name_hint = None
+    for e in item["emails"]:
+        if not inferred_website and e.get("inferred_website"):
+            inferred_website = e["inferred_website"]
+        if not email_subdomain_hint and e.get("subdomain_hint"):
+            email_subdomain_hint = e["subdomain_hint"]
+        if not email_role_hint and e.get("role_hint"):
+            email_role_hint = e["role_hint"]
+        if not email_name_hint and e.get("inferred_name_hint"):
+            email_name_hint = e["inferred_name_hint"]
+
     # Extract department if present
     department = raw.get("department") or None
     still_remaining = []
@@ -122,6 +137,8 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
             department = tok
         else:
             still_remaining.append(tok)
+    if not department and email_subdomain_hint and len(email_subdomain_hint) >= 3:
+        department = email_subdomain_hint.upper() if len(email_subdomain_hint) <= 3 else email_subdomain_hint.capitalize()
 
     # Ambiguous tokens not resolved
     ambig_tokens = []
@@ -252,7 +269,8 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         "display_name": clean_display,
         "company": company_name,
         "department": department,
-        "job_title": job_title,
+        "job_title": job_title or (email_role_hint if email_role_hint in ("CEO", "CTO", "CFO", "COO", "CMO") else None),
+        "website": inferred_website,
         "phones": [
             {k: v for k, v in p.items() if k != "needs_country_hint"}
             for p in item["phones"]
@@ -263,6 +281,10 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
                 "value": e["value"],
                 "domain": e["domain"],
                 "classification": e["classification"],
+                "inferred_website": e.get("inferred_website"),
+                "subdomain_hint": e.get("subdomain_hint"),
+                "role_hint": e.get("role_hint"),
+                "inferred_name_hint": e.get("inferred_name_hint"),
             }
             for e in item["emails"]
         ],
@@ -301,6 +323,10 @@ def _call_gemini_chunk(
                             "domain": e["domain"],
                             "classification": e["classification"],
                             "is_role_address": e["is_role_address"],
+                            "inferred_website": e.get("inferred_website"),
+                            "subdomain_hint": e.get("subdomain_hint"),
+                            "role_hint": e.get("role_hint"),
+                            "inferred_name_hint": e.get("inferred_name_hint"),
                         }
                         for e in item["emails"]
                     ],
