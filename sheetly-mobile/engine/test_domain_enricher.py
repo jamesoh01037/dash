@@ -237,6 +237,57 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             self.assertEqual(r4["inferred_added_date"]["date"], "2022-04-15")
             self.assertEqual(r4["inferred_added_date"]["source"], "existing_event")
 
+    def test_multi_organization_concurrent_and_former(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite")
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache)
+
+            req = {
+                "request_id": "req_multi_org",
+                "default_country_code": "KR",
+                "contacts": [
+                    {
+                        "id": "mo_01",
+                        "display_name": "김철수",
+                        "emails": [{"value": "cs.kim@samsung.com"}],
+                        "organizations": [
+                            {"company": "서울대", "department": "컴퓨터공학부", "job_title": "겸임교수", "current": True},
+                            {"company": "삼전", "department": "DS부문", "job_title": "상무님", "current": True},
+                            {"company": "네이버", "job_title": "팀장", "current": False},
+                        ],
+                    },
+                    {
+                        "id": "mo_02",
+                        "display_name": "박영희 토스 대표이사 / 서울대 겸임교수",
+                        "emails": [{"value": "ceo@toss.im"}],
+                    },
+                ],
+            }
+            res = engine.normalize_batch(req, mode="deterministic")
+            r1, r2 = res["results"]
+
+            # 1) Email-domain matched org ('삼성전자') wins Primary over '서울대학교'
+            self.assertEqual(r1["company"], "삼성전자")
+            self.assertEqual(r1["job_title"], "상무")
+            self.assertEqual(len(r1["additional_organizations"]), 2)
+            self.assertEqual(r1["additional_organizations"][0]["company"], "서울대학교")
+            self.assertEqual(r1["additional_organizations"][0]["relation"], "concurrent")
+            self.assertEqual(r1["additional_organizations"][1]["company"], "네이버")
+            self.assertEqual(r1["additional_organizations"][1]["relation"], "former")
+            self.assertEqual(len(r1["google_organizations_payload"]), 3)
+            self.assertEqual(r1["google_organizations_payload"][0]["name"], "삼성전자")
+            self.assertIn("[추가 소속 / 겸직]", r1["notes"])
+            self.assertIn("서울대학교", r1["notes"])
+            self.assertIn("[이전 경력]", r1["notes"])
+            self.assertIn("네이버", r1["notes"])
+
+            # 2) Single-line slash-separated multi-org string
+            self.assertEqual(r2["company"], "비바리퍼블리카")
+            self.assertEqual(r2["job_title"], "대표이사")
+            self.assertEqual(r2["additional_organizations"][0]["company"], "서울대학교")
+            self.assertEqual(r2["additional_organizations"][0]["job_title"], "교수")
+            self.assertIn("[추가 소속 / 겸직]", r2["notes"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

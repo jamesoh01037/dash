@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+from org_resolver import build_google_organizations_payload, build_org_notes_block
 from reference_matcher import ReferenceMatcher, norm_key
 
 WESTERN_PREFIXES = {"mr.", "mr", "ms.", "ms", "mrs.", "mrs", "dr.", "dr", "prof.", "prof"}
@@ -80,11 +81,26 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
     if resolved_title:
         signals.append("job_title_db")
 
-    # Determine company name
+    # Determine company name & job title (multi-org primary takes precedence when 2+ orgs exist)
     company_name = None
     matched_company_id = None
+    job_title = resolved_title["canonical_title"] if resolved_title else (raw.get("job_title") or None)
+    matched_title_id = resolved_title["id"] if resolved_title else None
+    department = raw.get("department") or None
+
+    multi_primary = item.get("multi_primary_org")
+    additional_orgs = item.get("additional_organizations") or []
     domain_enrichment = item.get("domain_enrichment")
-    if resolved_company:
+
+    if multi_primary:
+        company_name = multi_primary["company"]
+        matched_company_id = multi_primary.get("matched_company_id")
+        if multi_primary.get("department"):
+            department = multi_primary["department"]
+        if multi_primary.get("job_title"):
+            job_title = multi_primary["job_title"]
+            matched_title_id = multi_primary.get("matched_title_id")
+    elif resolved_company:
         company_name = resolved_company["canonical_name"]
         matched_company_id = resolved_company["id"]
     elif domain_enrichment and domain_enrichment.get("resolved_name"):
@@ -94,9 +110,6 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
     elif item["batch_cluster_hint"]:
         company_name = item["batch_cluster_hint"]["shared_token"]
         signals.append("batch_cluster_pattern")
-
-    job_title = resolved_title["canonical_title"] if resolved_title else (raw.get("job_title") or None)
-    matched_title_id = resolved_title["id"] if resolved_title else None
 
     # Check if business/service contact
     display_raw = (raw.get("display_name") or "").strip()
@@ -130,7 +143,6 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
             email_name_hint = e["inferred_name_hint"]
 
     # Extract department if present
-    department = raw.get("department") or None
     still_remaining = []
     for tok in remaining:
         if not department and any(tok.endswith(suf) for suf in DEPARTMENT_SUFFIXES) and len(tok) >= 2:
@@ -248,6 +260,23 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
     if extra_unparsed and options.get("preserve_unparsed_in_notes", True):
         note_parts.append("보존 메모: " + ", ".join(extra_unparsed))
 
+    # Append structured concurrent/former organizations block so Google Contacts UI / iOS / Android never loses them
+    org_notes_block = build_org_notes_block(additional_orgs)
+    if org_notes_block:
+        note_parts.append(org_notes_block)
+
+    primary_for_google = (
+        {
+            "company": company_name,
+            "department": department,
+            "job_title": job_title or (email_role_hint if email_role_hint in ("CEO", "CTO", "CFO", "COO", "CMO") else None),
+            "is_current": True,
+        }
+        if company_name
+        else None
+    )
+    google_orgs_payload = build_google_organizations_payload(primary_for_google, additional_orgs)
+
     # Detected locale
     detected_locale = "ko-KR"
     if item["hint_countries"]:
@@ -270,6 +299,8 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         "company": company_name,
         "department": department,
         "job_title": job_title or (email_role_hint if email_role_hint in ("CEO", "CTO", "CFO", "COO", "CMO") else None),
+        "additional_organizations": additional_orgs,
+        "google_organizations_payload": google_orgs_payload,
         "website": inferred_website,
         "phones": [
             {k: v for k, v in p.items() if k != "needs_country_hint"}
@@ -351,6 +382,8 @@ def _call_gemini_chunk(
                         else None
                     ),
                     "excluded_non_titles": item["excluded_non_titles"],
+                    "multi_primary_org": item.get("multi_primary_org"),
+                    "additional_organizations": item.get("additional_organizations"),
                     "inferred_added_date": item.get("inferred_added_date"),
                     "domain_enrichment": item.get("domain_enrichment"),
                     "batch_cluster_hint": item["batch_cluster_hint"],

@@ -15,6 +15,7 @@ from typing import Any
 from date_inferrer import infer_added_date
 from domain_enricher import DomainEnrichmentCache
 from email_classifier import EmailClassifier
+from org_resolver import resolve_multi_organizations
 from phone_normalizer import normalize_phone
 
 TOKEN_SPLIT_RE = re.compile(r"[\s,/()\[\]{}<>|·•:;\-]+")
@@ -86,6 +87,36 @@ class ReferenceMatcher:
                 self.title_alias_map[norm_key(a)] = t
             for a in t.get("ambiguous_aliases", []):
                 self.title_ambig_map[norm_key(a)] = t
+
+    def lookup_company_name(self, name: str) -> dict[str, Any] | None:
+        k = norm_key(name)
+        if k in self.company_alias_map:
+            return self.company_alias_map[k][0]
+        if k in self.company_ambig_map:
+            return self.company_ambig_map[k][0]
+        return None
+
+    def lookup_title_name(self, title: str) -> dict[str, Any] | None:
+        k = norm_key(title)
+        return self.title_alias_map.get(k) or self.title_ambig_map.get(k)
+
+    def find_first_company_in_text(self, text: str) -> dict[str, Any] | None:
+        toks = tokenize(text)
+        phrases = list(toks) + [f"{toks[i]} {toks[i+1]}" for i in range(len(toks) - 1)]
+        for p in phrases:
+            k = norm_key(p)
+            if k in self.company_alias_map:
+                return self.company_alias_map[k][0]
+        return None
+
+    def find_first_title_in_text(self, text: str) -> dict[str, Any] | None:
+        toks = tokenize(text)
+        phrases = list(toks) + [f"{toks[i]} {toks[i+1]}" for i in range(len(toks) - 1)]
+        for p in phrases:
+            k = norm_key(p)
+            if k in self.title_alias_map:
+                return self.title_alias_map[k]
+        return None
 
     def _detect_hint_countries(self, contact: dict[str, Any], classified_emails: list[dict[str, Any]]) -> list[str]:
         hints: list[str] = []
@@ -234,6 +265,9 @@ class ReferenceMatcher:
         resolved_title = chosen_title_hits[0][1] if chosen_title_hits else None
         matched_title_token = chosen_title_hits[0][0] if chosen_title_hits else None
 
+        # 7. Multi-organization (concurrent / former) resolution
+        multi_primary, additional_orgs = resolve_multi_organizations(contact, domain_cids, self)
+
         return {
             "id": contact["id"],
             "raw": contact,
@@ -251,6 +285,8 @@ class ReferenceMatcher:
             "resolved_title": resolved_title,
             "matched_title_token": matched_title_token,
             "excluded_non_titles": excluded_non_titles,
+            "multi_primary_org": multi_primary,
+            "additional_organizations": additional_orgs,
             "inferred_added_date": infer_added_date(contact),
             "domain_enrichment": None,
             "batch_cluster_hint": None,

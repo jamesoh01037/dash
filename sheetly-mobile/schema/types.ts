@@ -170,6 +170,15 @@ export interface RawContactInput {
   company?: string | null;
   department?: string | null;
   job_title?: string | null;
+  /** 복수 소속 입력 (Google People API `organizations[]` 등) */
+  organizations?: Array<{
+    company?: string;
+    name?: string;
+    department?: string;
+    job_title?: string;
+    title?: string;
+    current?: boolean;
+  }>;
   phones?: Array<{ label?: string | null; value: string }>;
   emails?: Array<{ label?: string | null; value: string }>;
   notes?: string | null;
@@ -231,6 +240,24 @@ export interface NormalizedEmail {
   } | null;
 }
 
+export interface OrganizationEntry {
+  company: string;
+  department?: string | null;
+  job_title?: string | null;
+  relation: 'primary' | 'concurrent' | 'former';
+  is_current: boolean;
+  matched_company_id?: string | null;
+  matched_title_id?: string | null;
+}
+
+export interface GoogleOrganizationPayload {
+  name: string;
+  department?: string;
+  title?: string;
+  current: boolean;
+  type: 'work';
+}
+
 export interface NormalizedContactOutput {
   id: string;
   contact_type: 'person' | 'business_or_place' | 'service' | 'unknown';
@@ -244,6 +271,10 @@ export interface NormalizedContactOutput {
   company: string | null;
   department: string | null;
   job_title: string | null;
+  /** 2·3번째 겸직 또는 이전 경력 목록 */
+  additional_organizations?: OrganizationEntry[];
+  /** Google People API `Person.organizations[]`에 바로 전송할 배열 */
+  google_organizations_payload?: GoogleOrganizationPayload[];
   website?: string | null;
   phones: NormalizedPhone[];
   emails: NormalizedEmail[];
