@@ -288,6 +288,65 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             self.assertEqual(r2["additional_organizations"][0]["job_title"], "교수")
             self.assertIn("[추가 소속 / 겸직]", r2["notes"])
 
+    def test_adhoc_shop_and_representative_phone(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite")
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache)
+
+            req = {
+                "request_id": "req_adhoc_places",
+                "default_country_code": "KR",
+                "contacts": [
+                    {
+                        "id": "pl_01",
+                        "display_name": "봉피양 방이점 예약",
+                        "phones": [{"value": "024155527"}],
+                    },
+                    {
+                        "id": "pl_02",
+                        "display_name": "삼성서비스센터",
+                        "phones": [{"value": "15883366"}],
+                    },
+                    {
+                        "id": "pl_03",
+                        "display_name": "서초 단골 세탁소 배달",
+                        "phones": [{"value": "02-555-8899"}],
+                    },
+                    {
+                        "id": "pl_04",
+                        "display_name": "Blue Bottle Coffee Gangnam",
+                        "phones": [{"value": "02-1234-5678"}],
+                    },
+                ],
+            }
+            res = engine.normalize_batch(req, mode="deterministic")
+            r1, r2, r3, r4 = res["results"]
+
+            # 1) Branch name ('방이점') preserved, purpose ('예약') moved to notes, names stay null
+            self.assertEqual(r1["contact_type"], "business_or_place")
+            self.assertEqual(r1["ios_contact_type"], "organization")
+            self.assertIsNone(r1["family_name"])
+            self.assertIsNone(r1["given_name"])
+            self.assertEqual(r1["company"], "봉피양 방이점")
+            self.assertEqual(r1["phones"][0]["value"], "02-415-5527")
+            self.assertIn("예약", r1["notes"])
+
+            # 2) Korean 1588 representative number formatted & classified as customer_service
+            self.assertEqual(r2["contact_type"], "service")
+            self.assertEqual(r2["place_category"], "customer_service")
+            self.assertEqual(r2["phones"][0]["value"], "1588-3366")
+            self.assertEqual(r2["phones"][0]["phone_type"], "SHARED_COST")
+            self.assertEqual(r2["phones"][0]["label"], "work")
+
+            # 3) Neighborhood shop ('세탁소') -> living_service, '배달' moved to notes
+            self.assertEqual(r3["place_category"], "living_service")
+            self.assertEqual(r3["company"], "서초 단골 세탁소")
+            self.assertIn("배달", r3["notes"])
+
+            # 4) Global English cafe name -> food_cafe
+            self.assertEqual(r4["place_category"], "food_cafe")
+            self.assertEqual(r4["company"], "Blue Bottle Coffee Gangnam")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

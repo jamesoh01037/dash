@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from org_resolver import build_google_organizations_payload, build_org_notes_block
+from place_classifier import classify_place_or_service
 from reference_matcher import ReferenceMatcher, norm_key
 
 WESTERN_PREFIXES = {"mr.", "mr", "ms.", "ms", "mrs.", "mrs", "dr.", "dr", "prof.", "prof"}
@@ -111,12 +112,10 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         company_name = item["batch_cluster_hint"]["shared_token"]
         signals.append("batch_cluster_pattern")
 
-    # Check if business/service contact
+    # Check if ad-hoc business / shop / place / service contact
     display_raw = (raw.get("display_name") or "").strip()
-    is_service = any(w in display_raw for w in ("대리운전", "택배", "고객센터"))
-    is_business = (not is_service) and any(w in display_raw for w in BUSINESS_KEYWORDS)
-    if any(e.get("is_role_address") for e in item["emails"]) and not raw.get("family_name"):
-        is_business = True
+    place_info = classify_place_or_service(raw, item["phones"], item["emails"], resolved_title)
+    place_category = place_info["place_category"] if place_info else None
 
     # Remaining tokens after removing matched company/title tokens
     consumed = set()
@@ -166,18 +165,11 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
     name_suffix = raw.get("name_suffix")
     unparsed: list[str] = []
 
-    if is_service or is_business:
-        contact_type = "service" if is_service else "business_or_place"
-        # Keep main business name, move trailing modifiers like '예약'/'강남' to notes
-        kept = []
-        for tok in still_remaining:
-            if tok in ("예약", "강남", "서초", "분당"):
-                unparsed.append(tok)
-            else:
-                kept.append(tok)
-        clean_display = " ".join(kept) if kept else display_raw
-        if not company_name:
-            company_name = clean_display
+    if place_info:
+        contact_type = place_info["contact_type"]
+        clean_display = place_info["clean_name"]
+        company_name = clean_display
+        unparsed.extend(place_info["purpose_notes"])
         family_name = given_name = None
     else:
         contact_type = "person"
@@ -289,6 +281,8 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
     return {
         "id": raw["id"],
         "contact_type": contact_type,
+        "ios_contact_type": "organization" if contact_type in ("business_or_place", "service") else "person",
+        "place_category": place_category,
         "detected_locale": detected_locale,
         "honorific_prefix": honorific_prefix,
         "family_name": family_name,

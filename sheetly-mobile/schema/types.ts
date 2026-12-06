@@ -221,7 +221,7 @@ export interface NormalizedPhone {
   value: string; // Formatted display value
   e164?: string | null; // e.g. '+14155551234', '+821012345678'
   country_code?: string | null; // e.g. 'US', 'KR', 'JP'
-  phone_type?: 'MOBILE' | 'FIXED_LINE' | 'FIXED_LINE_OR_MOBILE' | 'VOIP' | 'TOLL_FREE' | 'UNKNOWN';
+  phone_type?: 'MOBILE' | 'FIXED_LINE' | 'FIXED_LINE_OR_MOBILE' | 'VOIP' | 'TOLL_FREE' | 'SHARED_COST' | 'UNKNOWN';
   is_valid?: boolean;
 }
 
@@ -261,6 +261,10 @@ export interface GoogleOrganizationPayload {
 export interface NormalizedContactOutput {
   id: string;
   contact_type: 'person' | 'business_or_place' | 'service' | 'unknown';
+  /** iOS Contacts 반영 시 건물 아이콘 표시용 플래그 */
+  ios_contact_type?: 'person' | 'organization';
+  /** 가게/기관 자동 분류 카테고리 (Google Contacts 라벨 자동화용) */
+  place_category?: string | null;
   detected_locale?: string | null; // e.g. 'en-US', 'ko-KR', 'ja-JP'
   honorific_prefix?: string | null; // e.g. 'Dr.', 'Prof.'
   family_name: string | null;

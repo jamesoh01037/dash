@@ -154,6 +154,19 @@ def _fallback_parse(raw: str, default_country: str, hint_countries: list[str] | 
 
 
 def _format_kr_local(digits: str, raw: str) -> dict[str, Any]:
+    if len(digits) == 8 and digits[:4] in (
+        "1544", "1566", "1577", "1588", "1599",
+        "1600", "1644", "1661", "1666", "1670", "1688",
+        "1800", "1811", "1855", "1877", "1899",
+    ):
+        return {
+            "value": f"{digits[:4]}-{digits[4:]}",
+            "e164": f"+82{digits}",
+            "country_code": "KR",
+            "phone_type": "SHARED_COST",
+            "is_valid": True,
+            "needs_country_hint": False,
+        }
     if len(digits) == 11 and digits.startswith("010"):
         return {
             "value": f"{digits[:3]}-{digits[3:7]}-{digits[7:]}",
@@ -284,7 +297,7 @@ def normalize_phone(
     if not label:
         if result["phone_type"] == "MOBILE":
             label = "mobile"
-        elif result["phone_type"] in ("FIXED_LINE", "VOIP", "TOLL_FREE"):
+        elif result["phone_type"] in ("FIXED_LINE", "VOIP", "TOLL_FREE", "SHARED_COST"):
             label = "work"
         else:
             label = "mobile"
