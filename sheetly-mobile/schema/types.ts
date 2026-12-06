@@ -174,6 +174,17 @@ export interface RawContactInput {
   emails?: Array<{ label?: string | null; value: string }>;
   notes?: string | null;
   groups?: string[];
+  /** Google People API metadata.sources[].updateTime (ISO-8601) */
+  metadata_update_time?: string | null;
+  /** 기존 Google Contacts events 배열 */
+  events?: Array<{
+    type?: string;
+    formattedType?: string;
+    date?: { year?: number; month?: number; day?: number };
+  }>;
+  /** 선택: Gmail 최초 수발신일 / Google Calendar 최초 미팅일 (ISO-8601) */
+  first_email_date?: string | null;
+  first_calendar_date?: string | null;
 }
 
 export interface BatchNormalizeRequest {
@@ -237,6 +248,23 @@ export interface NormalizedContactOutput {
   phones: NormalizedPhone[];
   emails: NormalizedEmail[];
   notes: string | null;
+  inferred_added_date?: {
+    date: string;
+    precision: 'day' | 'month';
+    source:
+      | 'existing_event'
+      | 'gmail_first_message'
+      | 'calendar_first_meeting'
+      | 'notes_date'
+      | 'group_label_date'
+      | 'google_update_time';
+    confidence: number;
+    google_event_payload: {
+      date: { year: number; month: number; day?: number };
+      type: string;
+      formattedType: string;
+    };
+  } | null;
 
   meta: {
     confidence: ConfidenceLevel;

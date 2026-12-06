@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from date_inferrer import infer_added_date
 from domain_enricher import DomainEnrichmentCache
 from email_classifier import EmailClassifier
 from phone_normalizer import normalize_phone
@@ -250,6 +251,7 @@ class ReferenceMatcher:
             "resolved_title": resolved_title,
             "matched_title_token": matched_title_token,
             "excluded_non_titles": excluded_non_titles,
+            "inferred_added_date": infer_added_date(contact),
             "domain_enrichment": None,
             "batch_cluster_hint": None,
         }

@@ -177,6 +177,66 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             self.assertIsNone(r3["website"])
             self.assertIsNone(r3["emails"][0]["subdomain_hint"])
 
+    def test_contact_added_date_inference(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite")
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache)
+
+            req = {
+                "request_id": "req_date_infer",
+                "default_country_code": "KR",
+                "contacts": [
+                    {
+                        "id": "dt_01",
+                        "display_name": "김철수",
+                        "notes": "2024.05.12 CES 부스 미팅",
+                        "metadata_update_time": "2026-01-10T09:00:00Z",
+                    },
+                    {
+                        "id": "dt_02",
+                        "display_name": "박영희",
+                        "groups": ["Imported on 2023-11-03"],
+                        "first_email_date": "2023-08-21T14:22:00Z",
+                        "metadata_update_time": "2025-12-01T00:00:00Z",
+                    },
+                    {
+                        "id": "dt_03",
+                        "display_name": "이민수",
+                        "metadata_update_time": "2025-07-19T11:30:00Z",
+                    },
+                    {
+                        "id": "dt_04",
+                        "display_name": "최지훈",
+                        "events": [
+                            {"formattedType": "First Met / Added", "date": {"year": 2022, "month": 4, "day": 15}}
+                        ],
+                        "metadata_update_time": "2026-02-01T00:00:00Z",
+                    },
+                ],
+            }
+            res = engine.normalize_batch(req, mode="deterministic")
+            r1, r2, r3, r4 = res["results"]
+
+            # Notes date (2024-05-12) is earlier than updateTime (2026-01-10)
+            self.assertEqual(r1["inferred_added_date"]["date"], "2024-05-12")
+            self.assertEqual(r1["inferred_added_date"]["source"], "notes_date")
+            self.assertEqual(
+                r1["inferred_added_date"]["google_event_payload"]["date"],
+                {"year": 2024, "month": 5, "day": 12},
+            )
+
+            # Gmail first message (2023-08-21) is earlier than group label (2023-11-03) and updateTime
+            self.assertEqual(r2["inferred_added_date"]["date"], "2023-08-21")
+            self.assertEqual(r2["inferred_added_date"]["source"], "gmail_first_message")
+
+            # Fallback to Google metadata updateTime when no earlier clue exists
+            self.assertEqual(r3["inferred_added_date"]["date"], "2025-07-19")
+            self.assertEqual(r3["inferred_added_date"]["source"], "google_update_time")
+
+            # Existing 'First Met / Added' event is preserved authoritatively
+            self.assertEqual(r4["inferred_added_date"]["date"], "2022-04-15")
+            self.assertEqual(r4["inferred_added_date"]["source"], "existing_event")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

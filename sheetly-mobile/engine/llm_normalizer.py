@@ -289,6 +289,7 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
             for e in item["emails"]
         ],
         "notes": " | ".join(note_parts) if note_parts else None,
+        "inferred_added_date": item.get("inferred_added_date"),
         "meta": {
             "confidence": confidence,
             "confidence_score": score,
@@ -350,6 +351,7 @@ def _call_gemini_chunk(
                         else None
                     ),
                     "excluded_non_titles": item["excluded_non_titles"],
+                    "inferred_added_date": item.get("inferred_added_date"),
                     "domain_enrichment": item.get("domain_enrichment"),
                     "batch_cluster_hint": item["batch_cluster_hint"],
                 },
