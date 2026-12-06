@@ -19,6 +19,15 @@ from typing import Any
 from org_resolver import build_google_organizations_payload, build_org_notes_block
 from place_classifier import classify_place_or_service
 from reference_matcher import ReferenceMatcher, norm_key
+from safety_guard import (
+    classify_protected_contact,
+    detect_multi_person_contact,
+    detect_surname_only_title,
+    extract_sort_prefix,
+    find_safe_merge_candidates,
+    is_it_hangul_nickname,
+    is_stale_contact,
+)
 
 WESTERN_PREFIXES = {"mr.", "mr", "ms.", "ms", "mrs.", "mrs", "dr.", "dr", "prof.", "prof"}
 WESTERN_SUFFIXES = {"jr.", "jr", "sr.", "sr", "ii", "iii", "phd", "ph.d.", "md", "m.d.", "cpa", "mba"}
@@ -69,12 +78,77 @@ def _split_western_name(tokens: list[str]) -> tuple[str | None, str | None, str 
     return prefix, core[-1], core[0], " ".join(core[1:-1]), suffix
 
 
-def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -> dict[str, Any]:
-    """Offline deterministic normalizer using Step-1 ReferenceMatcher hints."""
+def deterministic_normalize_one(
+    item: dict[str, Any],
+    options: dict[str, Any],
+    title_alias_map: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Offline deterministic normalizer using Step-1 ReferenceMatcher hints + Do No Harm safety guardrails."""
     raw = item["raw"]
     signals: list[str] = []
+    safety_flags: list[str] = []
     if item["phones"]:
         signals.append("libphonenumber")
+
+    # === Safety Guardrail 1 & 2: Sort prefix + Protected contacts (Personal relation / Spam) ===
+    display_raw = (raw.get("display_name") or "").strip()
+    strip_sort = bool(options.get("strip_sort_prefixes", False))
+    sort_prefix, display_after_sort = extract_sort_prefix(display_raw, strip_sort_prefixes=strip_sort)
+    suggest_star = bool(sort_prefix)
+    if sort_prefix:
+        safety_flags.append("has_sort_prefix")
+
+    if is_stale_contact(item.get("inferred_added_date"), raw.get("metadata_update_time")):
+        safety_flags.append("stale_contact_5y_plus")
+
+    protected = classify_protected_contact(raw)
+    if protected:
+        safety_flags.append(protected["safety_flag"])
+        final_display = display_after_sort if strip_sort else display_raw
+        return {
+            "id": raw["id"],
+            "contact_type": protected["contact_type"],
+            "ios_contact_type": "person",
+            "place_category": None,
+            "detected_locale": "ko-KR",
+            "honorific_prefix": None,
+            "family_name": None,
+            "given_name": None,
+            "middle_name": None,
+            "name_suffix": None,
+            "nickname": raw.get("nickname") or None,
+            "display_name": final_display,
+            "company": None,
+            "department": None,
+            "job_title": None,
+            "additional_organizations": [],
+            "google_organizations_payload": [],
+            "website": None,
+            "phones": [{k: v for k, v in p.items() if k != "needs_country_hint"} for p in item["phones"]],
+            "emails": [
+                {
+                    "label": e["label"],
+                    "value": e["value"],
+                    "domain": e["domain"],
+                    "classification": e["classification"],
+                }
+                for e in item["emails"]
+            ],
+            "notes": raw.get("notes") or None,
+            "inferred_added_date": item.get("inferred_added_date"),
+            "meta": {
+                "confidence": "high",
+                "confidence_score": 0.96,
+                "needs_review": False,
+                "review_reason": None,
+                "matched_company_id": None,
+                "matched_title_id": None,
+                "signals_used": list(dict.fromkeys(signals)),
+                "unparsed_tokens": [],
+                "safety_flags": safety_flags,
+                "suggest_star": suggest_star,
+            },
+        }
 
     resolved_company = item["resolved_company"]
     resolved_title = item["resolved_title"]
@@ -113,7 +187,6 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         signals.append("batch_cluster_pattern")
 
     # Check if ad-hoc business / shop / place / service contact
-    display_raw = (raw.get("display_name") or "").strip()
     place_info = classify_place_or_service(raw, item["phones"], item["emails"], resolved_title)
     place_category = place_info["place_category"] if place_info else None
 
@@ -163,7 +236,17 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
     given_name = raw.get("given_name")
     middle_name = raw.get("middle_name")
     name_suffix = raw.get("name_suffix")
+    nickname = raw.get("nickname") or None
     unparsed: list[str] = []
+
+    # Strip sort prefix token from still_remaining so it doesn't corrupt name parsing
+    if sort_prefix:
+        clean_prefix = sort_prefix.strip()
+        still_remaining = [
+            re.sub(r"^" + re.escape(clean_prefix), "", t).strip()
+            for t in still_remaining
+        ]
+        still_remaining = [t for t in still_remaining if t]
 
     if place_info:
         contact_type = place_info["contact_type"]
@@ -173,14 +256,54 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         family_name = given_name = None
     else:
         contact_type = "person"
+        # Safety Guardrail 3a: Check surname+title fused token (e.g. '김과장', '이대표')
+        surname_title_hit = None
+        if not (family_name and given_name) and title_alias_map:
+            for idx, tok in enumerate(still_remaining):
+                hit = detect_surname_only_title(tok, title_alias_map)
+                if hit:
+                    surname_title_hit = (idx, hit[0], hit[1])
+                    break
+
+        # Safety Guardrail 3b: Check IT Hangul nickname (e.g. '제이슨', '브라이언')
+        it_nick_idx = None
+        for idx, tok in enumerate(still_remaining):
+            if is_it_hangul_nickname(tok):
+                it_nick_idx = idx
+                break
+
         # Try to identify Korean name token first
         ko_name_idx = None
         for idx, tok in enumerate(still_remaining):
-            if HANGUL_ONLY_RE.match(tok) and tok not in ("대학동기", "친구", "동창", "선배", "후배"):
+            if (
+                HANGUL_ONLY_RE.match(tok)
+                and tok not in ("대학동기", "친구", "동창", "선배", "후배", "부부", "비서")
+                and not is_it_hangul_nickname(tok)
+            ):
                 ko_name_idx = idx
                 break
 
-        if ko_name_idx is not None and not (family_name and given_name):
+        if surname_title_hit is not None:
+            idx, sur, t_obj = surname_title_hit
+            still_remaining.pop(idx)
+            family_name = sur
+            given_name = None
+            if not job_title:
+                job_title = t_obj["canonical_title"]
+                matched_title_id = t_obj["id"]
+                signals.append("job_title_db")
+            clean_display = f"{sur} {job_title}"
+            safety_flags.append("surname_only_partial_name")
+            unparsed.extend(still_remaining)
+        elif it_nick_idx is not None and not (family_name and given_name):
+            nick_tok = still_remaining.pop(it_nick_idx)
+            nickname = nick_tok
+            given_name = nick_tok
+            family_name = None
+            clean_display = nick_tok
+            safety_flags.append("it_nickname_preserved")
+            unparsed.extend(still_remaining)
+        elif ko_name_idx is not None and not (family_name and given_name):
             name_tok = still_remaining.pop(ko_name_idx)
             family_name, given_name = _split_korean_name(name_tok)
             clean_display = name_tok
@@ -242,6 +365,19 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         needs_review = True
         review_reasons.append("국가번호가 없는 해외 로컬 전화번호로 추정되어 확인이 필요합니다.")
 
+    # Safety Guardrail 4: Multi-person contact ('김철수 부부', '비서 박대리')
+    if detect_multi_person_contact(raw, item["phones"]):
+        safety_flags.append("multi_person_contact")
+        needs_review = True
+        if confidence == "high":
+            confidence = "medium"
+            score = min(score, 0.75)
+        review_reasons.append("2명 이상의 연락처가 함께 저장되어 있을 수 있습니다(부부/비서 등). 분리 여부를 확인해 주세요.")
+
+    # Preserve sort prefix on display_name when strip_sort_prefixes is False
+    if sort_prefix and not strip_sort and clean_display and not clean_display.startswith(sort_prefix):
+        clean_display = f"{sort_prefix}{clean_display}"
+
     # Build notes without losing original notes or unparsed context
     note_parts = []
     if raw.get("notes"):
@@ -289,6 +425,7 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
         "given_name": given_name,
         "middle_name": middle_name,
         "name_suffix": name_suffix,
+        "nickname": nickname,
         "display_name": clean_display,
         "company": company_name,
         "department": department,
@@ -324,6 +461,8 @@ def deterministic_normalize_one(item: dict[str, Any], options: dict[str, Any]) -
             "matched_title_id": matched_title_id,
             "signals_used": list(dict.fromkeys(signals)),
             "unparsed_tokens": unparsed,
+            "safety_flags": safety_flags,
+            "suggest_star": suggest_star,
         },
     }
 
@@ -471,13 +610,13 @@ class BatchNormalizationEngine:
                     except (urllib.error.URLError, KeyError, json.JSONDecodeError) as exc:
                         # Partial failure fallback: never drop contacts
                         for item in ch:
-                            fb = deterministic_normalize_one(item, options)
+                            fb = deterministic_normalize_one(item, options, self.matcher.title_alias_map)
                             fb["meta"]["needs_review"] = True
                             fb["meta"]["review_reason"] = f"LLM 청크 호출 실패로 1차 규칙 결과로 대체됨: {exc}"
                             results_by_id[item["id"]] = fb
         else:
             for item in prematched:
-                results_by_id[item["id"]] = deterministic_normalize_one(item, options)
+                results_by_id[item["id"]] = deterministic_normalize_one(item, options, self.matcher.title_alias_map)
 
         # Step 3: Post-validation (strict 1:1 ID order preservation)
         ordered_results: list[dict[str, Any]] = []
@@ -486,10 +625,13 @@ class BatchNormalizationEngine:
             if cid in results_by_id:
                 ordered_results.append(results_by_id[cid])
             else:
-                fb = deterministic_normalize_one(item, options)
+                fb = deterministic_normalize_one(item, options, self.matcher.title_alias_map)
                 fb["meta"]["needs_review"] = True
                 fb["meta"]["review_reason"] = "LLM 응답에서 누락되어 1차 규칙 결과로 복구됨"
                 ordered_results.append(fb)
+
+        # Step 4: Safe Duplicate / Career-Change Detection (NEVER merges on name alone!)
+        merge_candidates = find_safe_merge_candidates(ordered_results)
 
         high = sum(1 for r in ordered_results if r["meta"]["confidence"] == "high")
         med = sum(1 for r in ordered_results if r["meta"]["confidence"] == "medium")
@@ -507,6 +649,8 @@ class BatchNormalizationEngine:
                 "medium_confidence": med,
                 "low_confidence": low,
                 "needs_review_count": review,
+                "duplicate_merge_count": len(merge_candidates),
             },
+            "duplicate_merge_candidates": merge_candidates,
             "results": ordered_results,
         }

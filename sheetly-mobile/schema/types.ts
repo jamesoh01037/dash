@@ -208,6 +208,8 @@ export interface BatchNormalizeRequest {
     phone_format?: 'e164' | 'international' | 'national_if_local';
     enable_domain_enrichment?: boolean;
     preserve_unparsed_in_notes?: boolean;
+    /** 정렬용 특수문자/숫자 접두사('★', '001 ') 제거 여부 (기본: false = 원문 보존) */
+    strip_sort_prefixes?: boolean;
     /** 출력 회사/직책 표기 언어 ('auto' = 연락처 자체 언어 유지, 또는 'en', 'ko' 등 지정) */
     output_language?: 'auto' | string;
   };
@@ -260,7 +262,13 @@ export interface GoogleOrganizationPayload {
 
 export interface NormalizedContactOutput {
   id: string;
-  contact_type: 'person' | 'business_or_place' | 'service' | 'unknown';
+  contact_type:
+    | 'person'
+    | 'business_or_place'
+    | 'service'
+    | 'personal_relation'
+    | 'blocked_or_spam'
+    | 'unknown';
   /** iOS Contacts 반영 시 건물 아이콘 표시용 플래그 */
   ios_contact_type?: 'person' | 'organization';
   /** 가게/기관 자동 분류 카테고리 (Google Contacts 라벨 자동화용) */
@@ -271,6 +279,7 @@ export interface NormalizedContactOutput {
   given_name: string | null;
   middle_name?: string | null;
   name_suffix?: string | null; // e.g. 'Jr.', 'PhD', 'MD'
+  nickname?: string | null;
   display_name: string | null;
   company: string | null;
   department: string | null;
@@ -319,7 +328,20 @@ export interface NormalizedContactOutput {
       | 'llm_inference'
     >;
     unparsed_tokens?: string[];
+    /** Do No Harm 안전 가드레일 플래그 */
+    safety_flags?: string[];
+    /** 정렬 접두사('★', '001 ')가 감지되어 즐겨찾기(Star) 전환 제안 여부 */
+    suggest_star?: boolean;
   };
+}
+
+export interface DuplicateMergeCandidate {
+  contact_ids: string[];
+  matched_on: 'phone_e164' | 'email';
+  matched_value: string;
+  merge_type: 'exact_duplicate' | 'career_change_or_concurrent';
+  companies_involved: string[];
+  recommendation: string;
 }
 
 export interface BatchNormalizeResponse {
@@ -332,6 +354,8 @@ export interface BatchNormalizeResponse {
     medium_confidence: number;
     low_confidence: number;
     needs_review_count: number;
+    duplicate_merge_count?: number;
   };
+  duplicate_merge_candidates?: DuplicateMergeCandidate[];
   results: NormalizedContactOutput[];
 }

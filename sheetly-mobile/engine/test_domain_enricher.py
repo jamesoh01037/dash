@@ -347,6 +347,69 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             self.assertEqual(r4["place_category"], "food_cafe")
             self.assertEqual(r4["company"], "Blue Bottle Coffee Gangnam")
 
+    def test_do_no_harm_safety_guardrails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite")
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache)
+
+            req = {
+                "request_id": "req_safety_policy",
+                "default_country_code": "KR",
+                "contacts": [
+                    {"id": "sf_01", "display_name": "★엄마", "phones": [{"value": "010-1111-0001"}]},
+                    {"id": "sf_02", "display_name": "받지마 스팸대출", "phones": [{"value": "010-9999-8888"}]},
+                    {"id": "sf_03", "display_name": "402호", "phones": [{"value": "010-1111-0002"}]},
+                    {"id": "sf_04", "display_name": "김과장", "phones": [{"value": "010-2222-0001"}]},
+                    {"id": "sf_05", "display_name": "토스 제이슨", "phones": [{"value": "010-2222-0002"}]},
+                    {"id": "sf_06", "display_name": "김철수 부부", "phones": [{"value": "010-3333-0001"}, {"value": "010-3333-0002"}]},
+                    # Same person career change (same phone, different company) -> SAFE MERGE CANDIDATE
+                    {"id": "sf_07", "display_name": "이민수 삼성전자 과장", "phones": [{"value": "010-4444-5555"}], "metadata_update_time": "2019-01-01T00:00:00Z"},
+                    {"id": "sf_08", "display_name": "이민수 네이버 팀장", "phones": [{"value": "010-4444-5555"}]},
+                    # Homonym (same name, DIFFERENT phone) -> MUST NOT MERGE
+                    {"id": "sf_09", "display_name": "이민수 카카오 부장", "phones": [{"value": "010-7777-8888"}]},
+                ],
+            }
+            res = engine.normalize_batch(req, mode="deterministic")
+            by_id = {r["id"]: r for r in res["results"]}
+
+            # 1) Personal relation + sort prefix preserved + suggest_star
+            self.assertEqual(by_id["sf_01"]["contact_type"], "personal_relation")
+            self.assertEqual(by_id["sf_01"]["display_name"], "★엄마")
+            self.assertIsNone(by_id["sf_01"]["family_name"])
+            self.assertTrue(by_id["sf_01"]["meta"]["suggest_star"])
+
+            # 2) Spam / blocked preserved untouched
+            self.assertEqual(by_id["sf_02"]["contact_type"], "blocked_or_spam")
+            self.assertEqual(by_id["sf_02"]["display_name"], "받지마 스팸대출")
+
+            # 3) Room number ('402호') protected
+            self.assertEqual(by_id["sf_03"]["contact_type"], "personal_relation")
+
+            # 4) Surname + title only ('김과장') -> family='김', given=None, title='과장'
+            self.assertEqual(by_id["sf_04"]["family_name"], "김")
+            self.assertIsNone(by_id["sf_04"]["given_name"])
+            self.assertEqual(by_id["sf_04"]["job_title"], "과장")
+            self.assertIn("surname_only_partial_name", by_id["sf_04"]["meta"]["safety_flags"])
+
+            # 5) IT Hangul nickname ('토스 제이슨') -> NOT split into '제'+'이슨'
+            self.assertEqual(by_id["sf_05"]["company"], "비바리퍼블리카")
+            self.assertEqual(by_id["sf_05"]["nickname"], "제이슨")
+            self.assertIsNone(by_id["sf_05"]["family_name"])
+            self.assertIn("it_nickname_preserved", by_id["sf_05"]["meta"]["safety_flags"])
+
+            # 6) Multi-person contact ('김철수 부부') -> flagged for review
+            self.assertTrue(by_id["sf_06"]["meta"]["needs_review"])
+            self.assertIn("multi_person_contact", by_id["sf_06"]["meta"]["safety_flags"])
+
+            # 7) Stale contact (2019 -> 5y+ old) flagged
+            self.assertIn("stale_contact_5y_plus", by_id["sf_07"]["meta"]["safety_flags"])
+
+            # 8) Safe duplicate merge ONLY for sf_07 + sf_08 (same phone), NOT sf_09 (different phone)
+            merges = res["duplicate_merge_candidates"]
+            self.assertEqual(len(merges), 1)
+            self.assertEqual(merges[0]["contact_ids"], ["sf_07", "sf_08"])
+            self.assertEqual(merges[0]["merge_type"], "career_change_or_concurrent")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
