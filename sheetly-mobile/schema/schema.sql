@@ -1,118 +1,196 @@
--- Sheetly Mobile: Contact Normalization Reference DB Schema (PostgreSQL 15+)
--- Purpose:
---   1. Fast exact/fuzzy/domain lookup for Company Aliases before LLM batch calls
---   2. Standard Job Title & Rank taxonomy + alias normalization
---   3. Self-growing candidate queue with quality gate (zero PII stored)
+-- Sheetly Mobile: Global Contact Normalization Reference DB Schema v2.0 (PostgreSQL 15+)
+-- Architecture: Global Core (Wikidata / GLEIF / O*NET / ESCO) + Locale Packs + On-Demand Domain Cache
+-- Zero PII Policy: This DB stores ONLY public/reference/anonymized domain & entity data.
 
--- Optional extension for Korean/English fuzzy trigram matching
+-- Optional extension for multilingual fuzzy matching
 -- CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 -- ============================================================================
--- 1. COMPANY MASTER & ALIASES
+-- 0. LOCALE PACK REGISTRY (모듈식 언어/국가 팩 관리)
+-- ============================================================================
+
+CREATE TABLE locale_packs (
+    pack_id             TEXT PRIMARY KEY,              -- e.g. 'global_en', 'ko_KR', 'ja_JP', 'de_DE'
+    language_code       TEXT NOT NULL,                 -- ISO 639-1: 'en', 'ko', 'ja', 'de'
+    country_code        CHAR(2),                       -- ISO 3166-1 alpha-2 (nullable for global)
+    name_order          TEXT NOT NULL DEFAULT 'western'
+                        CHECK (name_order IN ('western', 'east_asian', 'spanish_dual')),
+    version             TEXT NOT NULL DEFAULT '1.0.0',
+    is_enabled          BOOLEAN NOT NULL DEFAULT TRUE,
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ============================================================================
+-- 1. GLOBAL COMPANY MASTER, LOCALIZATIONS & ALIASES
 -- ============================================================================
 
 CREATE TABLE companies (
-    id                  TEXT PRIMARY KEY,              -- e.g. 'cmp_samsung_electronics'
-    canonical_name      TEXT NOT NULL,                 -- 정식/표준 국문명 (예: '삼성전자')
-    canonical_name_en   TEXT,                          -- 표준 영문명 (예: 'Samsung Electronics')
-    legal_name          TEXT,                          -- 법인명 (예: '삼성전자 주식회사')
-    group_name          TEXT,                          -- 소속 그룹 (예: '삼성그룹')
-    category            TEXT NOT NULL,                 -- 업종 분류 (예: 'tech_electronics', 'finance_bank', 'startup_fintech')
-    country_code        CHAR(2) NOT NULL DEFAULT 'KR',
+    id                  TEXT PRIMARY KEY,              -- e.g. 'cmp_samsung_electronics', 'cmp_stripe'
+    canonical_name_en   TEXT NOT NULL,                 -- 글로벌 기본 영문명 (예: 'Samsung Electronics', 'Stripe')
+    canonical_name_native TEXT,                        -- 본사 현지 정식명 (예: '삼성전자', 'トヨタ自動車')
+    legal_name          TEXT,                          -- 법인 등록명 (GLEIF / DART / Companies House)
+    parent_company_id   TEXT REFERENCES companies(id) ON DELETE SET NULL,
+    group_name          TEXT,
+    category            TEXT NOT NULL,                 -- 글로벌 업종 분류
+    country_code        CHAR(2) NOT NULL DEFAULT 'US', -- 본사 국가 코드
+    -- 외부 글로벌 표준 식별자 (중복 병합 및 자동 갱신 핵심 키)
+    wikidata_qid        TEXT UNIQUE,                   -- e.g. 'Q20718' (Samsung Electronics)
+    lei_code            CHAR(20) UNIQUE,               -- GLEIF Legal Entity Identifier (20-char ISO 17442)
+    primary_domain      TEXT,                          -- 대표 공식 도메인 (예: 'samsung.com', 'stripe.com')
+    source_tier         SMALLINT NOT NULL DEFAULT 1,   -- 1: Curated Core, 2: Public Master (Wikidata/GLEIF/NPS), 3: Auto-Enriched
     is_active           BOOLEAN NOT NULL DEFAULT TRUE,
-    disambiguation_note TEXT,                          -- 동음이의어/혼동 주의 메모 (LLM 힌트용)
+    disambiguation_note TEXT,
     version             INTEGER NOT NULL DEFAULT 1,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX idx_companies_canonical_name ON companies (canonical_name);
-CREATE INDEX idx_companies_category ON companies (category);
+CREATE INDEX idx_companies_canonical_en ON companies (canonical_name_en);
+CREATE INDEX idx_companies_country_category ON companies (country_code, category);
+CREATE INDEX idx_companies_primary_domain ON companies (primary_domain);
 
--- 회사 별칭/약어/구어체/초성 매핑 테이블
+-- 다국어 회사명 테이블 (예: Google -> en:'Google', ko:'구글', ja:'グーグル', zh:'谷歌')
+CREATE TABLE company_localizations (
+    company_id          TEXT NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    locale              TEXT NOT NULL,                 -- e.g. 'ko', 'ja', 'zh', 'de', 'fr', 'es'
+    localized_name      TEXT NOT NULL,
+    source              TEXT NOT NULL DEFAULT 'wikidata',
+    PRIMARY KEY (company_id, locale)
+);
+
+-- 다국어 회사 별칭 / 약어 / 구어체 / 구 상호 매핑 테이블
 CREATE TABLE company_aliases (
     id                  BIGSERIAL PRIMARY KEY,
     company_id          TEXT NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
-    alias               TEXT NOT NULL,                 -- 원본 별칭 (예: '삼전', 'SEC', '삼성전자(주)')
-    alias_normalized    TEXT NOT NULL,                 -- 소문자/공백제거/특수문자제거 정규화 키
-    alias_type          TEXT NOT NULL DEFAULT 'abbr',  -- 'abbr' | 'english' | 'former_name' | 'colloquial' | 'choseong' | 'subsidiary_short'
-    is_ambiguous        BOOLEAN NOT NULL DEFAULT FALSE,-- true면 단독 확정 금지, 문맥(이메일 등) 확인 필요 (예: 'ㅅㅅ', '삼전')
-    priority            SMALLINT NOT NULL DEFAULT 100, -- 동일 alias 충돌 시 우선순위 (낮을수록 우선)
-    source              TEXT NOT NULL DEFAULT 'seed',  -- 'seed' | 'public_dart' | 'auto_promoted' | 'manual'
+    locale              TEXT NOT NULL DEFAULT 'global',-- 'global' | 'en' | 'ko' | 'ja' ...
+    alias               TEXT NOT NULL,                 -- 예: '삼전', 'SEC', 'AWS', 'GMBH' 등
+    alias_normalized    TEXT NOT NULL,                 -- 소문자/공백/특수문자 정규화 키
+    alias_type          TEXT NOT NULL DEFAULT 'abbr',  -- 'abbr' | 'brand' | 'former_name' | 'colloquial' | 'choseong' | 'subsidiary_short'
+    is_ambiguous        BOOLEAN NOT NULL DEFAULT FALSE,-- 단독 확정 금지 여부
+    priority            SMALLINT NOT NULL DEFAULT 100, -- 낮을수록 우선
+    source              TEXT NOT NULL DEFAULT 'seed',  -- 'seed' | 'wikidata' | 'gleif' | 'national_registry' | 'auto_promoted'
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    UNIQUE (company_id, alias_normalized)
+    UNIQUE (company_id, locale, alias_normalized)
 );
 
 CREATE INDEX idx_company_aliases_norm ON company_aliases (alias_normalized);
-CREATE INDEX idx_company_aliases_company_id ON company_aliases (company_id);
+CREATE INDEX idx_company_aliases_locale_norm ON company_aliases (locale, alias_normalized);
 -- CREATE INDEX idx_company_aliases_trgm ON company_aliases USING GIN (alias_normalized gin_trgm_ops);
 
--- 회사 이메일 도메인 매핑 테이블 (정확도 99% 핵심 시그널)
+-- 회사 이메일 도메인 매핑 테이블
 CREATE TABLE company_email_domains (
-    domain              TEXT PRIMARY KEY,              -- 소문자 도메인 (예: 'samsung.com', 'toss.im')
+    domain              TEXT PRIMARY KEY,              -- 소문자 도메인 (예: 'stripe.com', 'toss.im')
     company_id          TEXT NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
-    is_shared_group     BOOLEAN NOT NULL DEFAULT FALSE,-- 그룹 공용 도메인 여부 (예: 'sk.com', 'lg.com' 등은 계열사 확정 보류)
+    is_shared_group     BOOLEAN NOT NULL DEFAULT FALSE,-- 그룹 공용 도메인 여부 (예: 'samsung.com', 'korea.kr')
     confidence          NUMERIC(3,2) NOT NULL DEFAULT 0.98,
-    source              TEXT NOT NULL DEFAULT 'seed',
+    source              TEXT NOT NULL DEFAULT 'seed',  -- 'seed' | 'wikidata' | 'domain_enrichment' | 'auto_promoted'
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_company_email_domains_company_id ON company_email_domains (company_id);
 
--- 공용 무료 이메일 도메인 (회사 추론 제외 대상: gmail.com, naver.com, daum.net 등)
-CREATE TABLE public_email_domains (
-    domain              TEXT PRIMARY KEY,
-    provider_name       TEXT
+-- ============================================================================
+-- 2. ON-DEMAND DOMAIN ENRICHMENT CACHE (글로벌 롱테일 기업 자동 해결 핵심)
+-- ============================================================================
+-- 무료 이메일 리스트에 없는 새 법인 도메인이 들어오면 1회만 메타데이터/LLM 조회 후 영구 캐싱.
+
+CREATE TABLE email_domain_classifications (
+    domain              TEXT PRIMARY KEY,              -- e.g. 'gmail.com', 'mailinator.com', 'snu.ac.kr'
+    domain_type         TEXT NOT NULL
+                        CHECK (domain_type IN ('free_personal', 'disposable', 'academic', 'government', 'nonprofit', 'isp')),
+    provider_name       TEXT,
+    country_code        CHAR(2),
+    source              TEXT NOT NULL DEFAULT 'free_email_domains_list',
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE INDEX idx_email_domain_class_type ON email_domain_classifications (domain_type);
+
+CREATE TABLE domain_enrichment_cache (
+    domain              TEXT PRIMARY KEY,              -- e.g. 'acme-robotics.ai'
+    resolved_company_id TEXT REFERENCES companies(id) ON DELETE SET NULL,
+    resolved_name       TEXT,                          -- 추출된 회사명 (예: 'Acme Robotics')
+    resolved_name_native TEXT,
+    country_code        CHAR(2),
+    category            TEXT,
+    classification      TEXT NOT NULL DEFAULT 'corporate'
+                        CHECK (classification IN ('corporate', 'academic', 'government', 'personal_custom', 'parked_or_dead', 'unknown')),
+    -- 크롤링/검증 메타데이터 (Zero PII)
+    http_title          TEXT,                          -- 홈페이지 <title>
+    og_site_name        TEXT,                          -- <meta property="og:site_name">
+    json_ld_org_name    TEXT,                          -- Schema.org Organization.name
+    enrichment_source   TEXT NOT NULL DEFAULT 'homepage_meta', -- 'wikidata' | 'homepage_meta' | 'llm_verified' | 'manual'
+    confidence          NUMERIC(3,2) NOT NULL DEFAULT 0.00,
+    hit_count           INTEGER NOT NULL DEFAULT 1,
+    last_checked_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    ttl_expires_at      TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '180 days')
+);
+
+CREATE INDEX idx_domain_cache_expires ON domain_enrichment_cache (ttl_expires_at);
+CREATE INDEX idx_domain_cache_hits ON domain_enrichment_cache (hit_count DESC);
+
 -- ============================================================================
--- 2. STANDARD JOB TITLES & ALIASES
+-- 3. GLOBAL STANDARD JOB TITLES, LOCALIZATIONS & ALIASES (O*NET + ESCO + Locale Packs)
 -- ============================================================================
 
 CREATE TABLE job_titles (
-    id                  TEXT PRIMARY KEY,              -- e.g. 'ttl_ceo', 'ttl_team_lead'
-    canonical_title     TEXT NOT NULL,                 -- 표준 국문 직책 (예: '대표이사', '팀장', '부장')
-    canonical_title_en  TEXT,                          -- 표준 영문 직책 (예: 'CEO', 'Team Lead', 'General Manager')
-    category            TEXT NOT NULL,                 -- 'executive' | 'leadership' | 'rank' | 'professional' | 'academic' | 'medical' | 'public' | 'media' | 'role'
-    seniority_level     SMALLINT,                      -- 1(인턴/사원) ~ 10(회장/대표) 정렬·우선순위용
-    disambiguation_note TEXT,                          -- 예: '과장'은 일반 기업 직급 또는 병원 진료과장
+    id                  TEXT PRIMARY KEY,              -- e.g. 'ttl_ceo', 'ttl_software_engineer'
+    canonical_title_en  TEXT NOT NULL,                 -- 글로벌 표준 영문 직책 (예: 'CEO', 'Software Engineer')
+    category            TEXT NOT NULL,                 -- 'executive' | 'leadership' | 'rank' | 'role' | 'finance_investment' | ...
+    seniority_level     SMALLINT,                      -- 1 (Intern) ~ 10 (Chairman/CEO)
+    -- 글로벌 표준 직업 분류 코드 매핑
+    onet_soc_code       TEXT,                          -- 미국 O*NET-SOC 코드 (예: '11-1011.00', '15-1252.00')
+    esco_uri            TEXT,                          -- EU ESCO URI (28개 언어 연결 키)
+    disambiguation_note TEXT,
     is_active           BOOLEAN NOT NULL DEFAULT TRUE,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_job_titles_category ON job_titles (category);
+CREATE INDEX idx_job_titles_onet ON job_titles (onet_soc_code);
+
+-- 다국어 표준 직책명 (예: ttl_ceo -> en:'CEO', ko:'대표이사', ja:'代表取締役', de:'Geschäftsführer')
+CREATE TABLE job_title_localizations (
+    job_title_id        TEXT NOT NULL REFERENCES job_titles(id) ON DELETE CASCADE,
+    locale              TEXT NOT NULL,
+    localized_title     TEXT NOT NULL,
+    source              TEXT NOT NULL DEFAULT 'seed',  -- 'seed' | 'esco' | 'keis' | 'mois'
+    PRIMARY KEY (job_title_id, locale)
+);
 
 CREATE TABLE job_title_aliases (
     id                  BIGSERIAL PRIMARY KEY,
     job_title_id        TEXT NOT NULL REFERENCES job_titles(id) ON DELETE CASCADE,
-    alias               TEXT NOT NULL,                 -- 예: '대표님', '대표', 'CEO', 'C.E.O', '사장님'
+    locale              TEXT NOT NULL DEFAULT 'global',-- 'global' | 'en' | 'ko' | 'ja' ...
+    alias               TEXT NOT NULL,
     alias_normalized    TEXT NOT NULL,
-    alias_type          TEXT NOT NULL DEFAULT 'variant', -- 'variant' | 'honorific' | 'english' | 'abbr' | 'slang'
-    is_ambiguous        BOOLEAN NOT NULL DEFAULT FALSE,  -- 예: '대리'(대리점 vs 직급), '프로'(골프프로 vs 삼성 프로)
+    alias_type          TEXT NOT NULL DEFAULT 'variant', -- 'variant' | 'honorific' | 'abbr' | 'onet_alt' | 'esco_alt'
+    is_ambiguous        BOOLEAN NOT NULL DEFAULT FALSE,
     priority            SMALLINT NOT NULL DEFAULT 100,
+    source              TEXT NOT NULL DEFAULT 'seed',
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    UNIQUE (job_title_id, alias_normalized)
+    UNIQUE (job_title_id, locale, alias_normalized)
 );
 
 CREATE INDEX idx_job_title_aliases_norm ON job_title_aliases (alias_normalized);
+CREATE INDEX idx_job_title_aliases_locale_norm ON job_title_aliases (locale, alias_normalized);
 
 -- ============================================================================
--- 3. SELF-GROWING CANDIDATE QUEUE (ZERO PII)
+-- 4. SELF-GROWING CANDIDATE QUEUE (ZERO PII, QUALITY GATE)
 -- ============================================================================
--- 주의: 절대 이름/전화번호/이메일 로컬파트 등 PII를 저장하지 않음.
--- 익명화된 (원본 회사/직책 문자열, 이메일 도메인, LLM 제안값) 통계만 집계.
 
 CREATE TABLE alias_candidates (
     id                      BIGSERIAL PRIMARY KEY,
     entity_type             TEXT NOT NULL CHECK (entity_type IN ('company', 'job_title', 'email_domain')),
-    raw_token               TEXT NOT NULL,             -- 익명화된 원본 토큰 (예: '리벨리온', 'rebellions.ai')
+    locale                  TEXT NOT NULL DEFAULT 'global',
+    raw_token               TEXT NOT NULL,
     raw_token_normalized    TEXT NOT NULL,
-    suggested_canonical     TEXT NOT NULL,             -- LLM이 제안한 표준명
-    suggested_entity_id     TEXT,                      -- 기존 companies.id 또는 job_titles.id (있을 경우)
-    supporting_domain       TEXT,                      -- 함께 등장한 회사 이메일 도메인 (옵션)
-    distinct_user_count     INTEGER NOT NULL DEFAULT 1,-- 서로 다른 사용자 수 (오염 방지 핵심 지표)
-    occurrence_count        INTEGER NOT NULL DEFAULT 1,-- 총 등장 횟수
+    suggested_canonical     TEXT NOT NULL,
+    suggested_entity_id     TEXT,
+    supporting_domain       TEXT,
+    distinct_user_count     INTEGER NOT NULL DEFAULT 1,
+    occurrence_count        INTEGER NOT NULL DEFAULT 1,
     avg_llm_confidence      NUMERIC(3,2) NOT NULL DEFAULT 0.00,
     status                  TEXT NOT NULL DEFAULT 'pending'
                             CHECK (status IN ('pending', 'approved', 'rejected', 'merged')),
@@ -120,7 +198,7 @@ CREATE TABLE alias_candidates (
     reviewed_at             TIMESTAMPTZ,
     first_seen_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     last_seen_at            TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    UNIQUE (entity_type, raw_token_normalized, suggested_canonical)
+    UNIQUE (entity_type, locale, raw_token_normalized, suggested_canonical)
 );
 
 CREATE INDEX idx_alias_candidates_status_count

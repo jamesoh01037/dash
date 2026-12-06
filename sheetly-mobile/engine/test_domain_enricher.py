@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Unit & Integration Tests for On-Demand Domain Enrichment Cache."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ENGINE_DIR = Path(__file__).resolve().parent
+DATA_DIR = ENGINE_DIR.parent / "data"
+sys.path.insert(0, str(ENGINE_DIR))
+
+from domain_enricher import DomainEnrichmentCache, is_safe_public_domain, parse_html_metadata
+from llm_normalizer import BatchNormalizationEngine
+
+
+MOCK_PAGES = {
+    "linear.app": """
+        <html><head>
+          <title>Linear – Plan and build products</title>
+          <script type="application/ld+json">
+            {"@context":"https://schema.org","@type":"Organization","name":"Linear"}
+          </script>
+        </head></html>
+    """,
+    "mistral.ai": """
+        <html><head>
+          <title>Frontier AI in your hands | Mistral AI</title>
+          <meta property="og:site_name" content="Mistral AI" />
+        </head></html>
+    """,
+    "acme-robotics.ai": """
+        <html><head>
+          <title>Acme Robotics | Next-Gen Warehouse Automation</title>
+        </head></html>
+    """,
+    "forsale.example": """
+        <html><head>
+          <title>forsale.example - This domain is for sale | Sedo</title>
+        </head></html>
+    """,
+}
+
+
+class TestDomainEnrichmentCache(unittest.TestCase):
+    def test_html_metadata_priority(self) -> None:
+        m1 = parse_html_metadata(MOCK_PAGES["linear.app"])
+        self.assertEqual(m1["resolved_name"], "Linear")
+        self.assertEqual(m1["classification"], "corporate")
+        self.assertGreaterEqual(m1["confidence"], 0.90)
+
+        m2 = parse_html_metadata(MOCK_PAGES["mistral.ai"])
+        self.assertEqual(m2["resolved_name"], "Mistral AI")
+        self.assertEqual(m2["og_site_name"], "Mistral AI")
+
+        m3 = parse_html_metadata(MOCK_PAGES["acme-robotics.ai"])
+        self.assertEqual(m3["resolved_name"], "Acme Robotics")
+
+        m4 = parse_html_metadata(MOCK_PAGES["forsale.example"])
+        self.assertIsNone(m4["resolved_name"])
+        self.assertEqual(m4["classification"], "parked_or_dead")
+
+    def test_ssrf_guard_blocks_internal_targets(self) -> None:
+        for bad in ("localhost", "127.0.0.1", "10.0.0.1", "192.168.1.1", "169.254.169.254", "not a domain"):
+            self.assertFalse(is_safe_public_domain(bad), f"Expected SSRF guard to block {bad}")
+
+    def test_dedup_caching_hits_and_promotion(self) -> None:
+        fetch_calls: list[str] = []
+
+        def mock_fetcher(domain: str) -> str | None:
+            fetch_calls.append(domain)
+            return MOCK_PAGES.get(domain)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite", fetcher=mock_fetcher)
+
+            # First batch with duplicate domains -> should fetch 'linear.app' ONLY ONCE
+            res1 = cache.resolve_batch(["linear.app", "linear.app", "mistral.ai", "forsale.example"])
+            self.assertEqual(fetch_calls.count("linear.app"), 1)
+            self.assertEqual(res1["linear.app"]["resolved_name"], "Linear")
+            self.assertEqual(res1["mistral.ai"]["resolved_name"], "Mistral AI")
+            self.assertEqual(res1["forsale.example"]["classification"], "parked_or_dead")
+
+            # Second lookup -> 100% cache hit, zero new fetches, hit_count increments
+            hit = cache.resolve_one("linear.app", allow_network=True)
+            self.assertEqual(fetch_calls.count("linear.app"), 1)
+            self.assertEqual(hit["hit_count"], 2)
+
+            # Quality Gate promotion check
+            promoted = cache.get_promotion_candidates(min_hits=2, min_confidence=0.88)
+            self.assertEqual([p["domain"] for p in promoted], ["linear.app"])
+
+    def test_end_to_end_batch_engine_integration(self) -> None:
+        def mock_fetcher(domain: str) -> str | None:
+            return MOCK_PAGES.get(domain)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite", fetcher=mock_fetcher)
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache)
+
+            req = {
+                "request_id": "req_enrich_e2e",
+                "default_country_code": "US",
+                "options": {"enable_domain_enrichment": True},
+                "contacts": [
+                    {
+                        "id": "e_01",
+                        "display_name": "Alice Chen PM",
+                        "phones": [{"value": "+1 415-555-0101"}],
+                        "emails": [{"value": "alice@linear.app"}],
+                    },
+                    {
+                        "id": "e_02",
+                        "display_name": "Bob Martin CTO",
+                        "phones": [{"value": "+1 415-555-0102"}],
+                        "emails": [{"value": "bob@acme-robotics.ai"}],
+                    },
+                ],
+            }
+            res = engine.normalize_batch(req, mode="deterministic")
+            r1, r2 = res["results"]
+
+            self.assertEqual(r1["company"], "Linear")
+            self.assertEqual(r1["job_title"], "PM")
+            self.assertEqual(r1["meta"]["confidence"], "high")
+            self.assertFalse(r1["meta"]["needs_review"])
+            self.assertIn("domain_enrichment_cache", r1["meta"]["signals_used"])
+
+            self.assertEqual(r2["company"], "Acme Robotics")
+            self.assertEqual(r2["job_title"], "CTO")
+            self.assertEqual(r2["meta"]["confidence"], "medium")  # <title> only -> needs_review
+            self.assertTrue(r2["meta"]["needs_review"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

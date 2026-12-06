@@ -1,2 +1,5 @@
-# Ignore large downloaded public CSVs (e.g., NPS workplaces)
+# Ignore large downloaded public CSVs (e.g., NPS workplaces) and runtime caches
 data/raw/
+data/generated/
+data/domain_cache.sqlite
+engine/__pycache__/

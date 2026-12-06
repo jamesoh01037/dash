@@ -1,0 +1,2 @@
+# Optional: Google libphonenumber Python port (recommended for production)
+phonenumbers>=8.13.0

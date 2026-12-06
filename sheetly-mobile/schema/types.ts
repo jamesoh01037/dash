@@ -1,10 +1,21 @@
 /**
- * Sheetly Mobile — Contact Normalization & Reference DB TypeScript Schemas
+ * Sheetly Mobile — Global Contact Normalization & Reference DB TypeScript Schemas (v2.0)
+ * Architecture: Global Core (Wikidata / GLEIF / O*NET / ESCO) + Locale Packs + On-Demand Domain Cache
  */
 
 // ============================================================================
-// 1. Reference DB Types (Company Alias DB & Standard Job Title DB)
+// 1. Global Reference DB Types (Companies, Locale Packs, Domain Cache, Titles)
 // ============================================================================
+
+export type NameOrder = 'western' | 'east_asian' | 'spanish_dual';
+
+export interface LocalePackMetadata {
+  pack_id: string; // e.g. 'global_en', 'ko_KR', 'ja_JP', 'de_DE'
+  language_code: string; // ISO 639-1
+  country_code?: string | null; // ISO 3166-1 alpha-2
+  name_order: NameOrder;
+  version: string;
+}
 
 export type CompanyCategory =
   | 'conglomerate_electronics'
@@ -35,16 +46,22 @@ export type CompanyCategory =
 
 export interface CompanyAliasRecord {
   id: string;
+  /** 기본 표시명 (로케일 팩에서는 현지명, 글로벌 코어에서는 영문명) */
   canonical_name: string;
   canonical_name_en?: string;
+  /** 다국어 명칭 맵 (예: { en: 'Google', ko: '구글', ja: 'グーグル' }) */
+  localizations?: Record<string, string>;
+  /** 글로벌 표준 식별자 */
+  wikidata_qid?: string; // e.g. 'Q95' (Google), 'Q20718' (Samsung Electronics)
+  lei_code?: string; // 20-char GLEIF LEI
   group_name?: string;
   category: CompanyCategory;
   country_code: string;
+  source_tier?: 1 | 2 | 3;
   aliases: string[];
-  /** 단독으로 나오면 오탐 위험이 있어 이메일/문맥 확인이 필요한 약어 (예: 'ㅅㅅ', '삼전', '현차') */
+  /** 단독으로 나오면 오탐 위험이 있어 이메일/문맥 확인이 필요한 약어 */
   ambiguous_aliases?: string[];
   email_domains: string[];
-  /** 그룹 공용 도메인 여부 (예: sk.com) */
   shared_group_domains?: string[];
   disambiguation_note?: string;
 }
@@ -52,8 +69,38 @@ export interface CompanyAliasRecord {
 export interface CompanyAliasDatabase {
   schema_version: string;
   updated_at: string;
+  pack_id?: string;
   public_email_domains: string[];
   companies: CompanyAliasRecord[];
+}
+
+export type EmailDomainClass =
+  | 'corporate'
+  | 'free_personal'
+  | 'disposable'
+  | 'academic'
+  | 'government'
+  | 'nonprofit'
+  | 'personal_custom'
+  | 'parked_or_dead'
+  | 'unknown';
+
+export interface DomainEnrichmentCacheRecord {
+  domain: string;
+  resolved_company_id?: string | null;
+  resolved_name?: string | null;
+  resolved_name_native?: string | null;
+  country_code?: string | null;
+  category?: string | null;
+  classification: EmailDomainClass;
+  http_title?: string | null;
+  og_site_name?: string | null;
+  json_ld_org_name?: string | null;
+  enrichment_source: 'wikidata' | 'homepage_meta' | 'llm_verified' | 'manual';
+  confidence: number;
+  hit_count: number;
+  last_checked_at: string;
+  ttl_expires_at: string;
 }
 
 export type JobTitleCategory =
@@ -74,8 +121,12 @@ export interface JobTitleRecord {
   id: string;
   canonical_title: string;
   canonical_title_en?: string;
+  /** 다국어 표준 직책명 (예: { en: 'CEO', ko: '대표이사', ja: '代表取締役', de: 'Geschäftsführer' }) */
+  localizations?: Record<string, string>;
+  /** 글로벌 표준 직업 분류 코드 */
+  onet_soc_code?: string; // e.g. '11-1011.00'
+  esco_uri?: string;
   category: JobTitleCategory;
-  /** 1 (인턴/사원) ~ 10 (회장/대표) */
   seniority_level: number;
   aliases: string[];
   ambiguous_aliases?: string[];
@@ -84,6 +135,8 @@ export interface JobTitleRecord {
 
 export interface JobTitleNormalizationRules {
   strip_honorific_suffixes: string[];
+  strip_western_prefixes?: string[]; // e.g. 'Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Prof.'
+  strip_western_suffixes?: string[]; // e.g. 'Jr.', 'Sr.', 'III', 'PhD', 'MD', 'CPA', 'MBA'
   strip_company_legal_affixes: string[];
   compound_title_priority: string[];
   ambiguous_patterns: Array<{
@@ -96,21 +149,23 @@ export interface JobTitleNormalizationRules {
 export interface JobTitleDatabase {
   schema_version: string;
   updated_at: string;
+  pack_id?: string;
   normalization_rules: JobTitleNormalizationRules;
   job_titles: JobTitleRecord[];
 }
 
 // ============================================================================
-// 2. Batch Normalization API Request / Response Types
+// 2. Global Batch Normalization API Request / Response Types
 // ============================================================================
 
 export interface RawContactInput {
-  /** 원본 연락처 고유 ID (Google resourceName 또는 기기 연락처 ID) */
   id: string;
   display_name?: string | null;
+  honorific_prefix?: string | null;
   family_name?: string | null;
   given_name?: string | null;
   middle_name?: string | null;
+  name_suffix?: string | null;
   nickname?: string | null;
   company?: string | null;
   department?: string | null;
@@ -123,55 +178,74 @@ export interface RawContactInput {
 
 export interface BatchNormalizeRequest {
   request_id: string;
-  source: 'google_contacts' | 'ios_contacts' | 'android_contacts' | 'json_upload';
-  locale?: 'ko-KR' | 'en-US';
+  source: 'google_contacts' | 'ios_contacts' | 'android_contacts' | 'json_upload' | 'mcp_client';
+  /** 사용자 기기/계정 기본 로케일 (예: 'en-US', 'ko-KR', 'ja-JP') — 로컬 전화번호 기본 국가 추정에 사용 */
+  default_locale?: string;
+  default_country_code?: string; // ISO 3166-1 alpha-2 (e.g. 'US', 'KR', 'JP')
   options?: {
-    /** 회사명 약어를 정식 명칭으로 확장할지 여부 (기본: true) */
     expand_company_aliases?: boolean;
-    /** 직책 뒤 '님' 등 호칭 제거 여부 (기본: true) */
     strip_honorifics?: boolean;
-    /** 전화번호 E.164 또는 국내 표준 포맷팅 여부 (기본: true) */
-    format_phones?: boolean;
-    /** 파싱에 실패하거나 애매한 텍스트를 notes에 보존할지 여부 (기본: true) */
+    phone_format?: 'e164' | 'international' | 'national_if_local';
+    enable_domain_enrichment?: boolean;
     preserve_unparsed_in_notes?: boolean;
+    /** 출력 회사/직책 표기 언어 ('auto' = 연락처 자체 언어 유지, 또는 'en', 'ko' 등 지정) */
+    output_language?: 'auto' | string;
   };
   contacts: RawContactInput[];
 }
 
 export type ConfidenceLevel = 'high' | 'medium' | 'low';
 
+export interface NormalizedPhone {
+  label: string;
+  value: string; // Formatted display value
+  e164?: string | null; // e.g. '+14155551234', '+821012345678'
+  country_code?: string | null; // e.g. 'US', 'KR', 'JP'
+  phone_type?: 'MOBILE' | 'FIXED_LINE' | 'FIXED_LINE_OR_MOBILE' | 'VOIP' | 'TOLL_FREE' | 'UNKNOWN';
+  is_valid?: boolean;
+}
+
+export interface NormalizedEmail {
+  label: string;
+  value: string;
+  domain: string;
+  classification: EmailDomainClass;
+}
+
 export interface NormalizedContactOutput {
-  /** 입력의 id와 1:1 정확히 일치해야 함 */
   id: string;
   contact_type: 'person' | 'business_or_place' | 'service' | 'unknown';
+  detected_locale?: string | null; // e.g. 'en-US', 'ko-KR', 'ja-JP'
+  honorific_prefix?: string | null; // e.g. 'Dr.', 'Prof.'
   family_name: string | null;
   given_name: string | null;
-  /** 표시용 정리된 이름 (예: '김철수' 또는 상호 '강남 세브란스 치과') */
+  middle_name?: string | null;
+  name_suffix?: string | null; // e.g. 'Jr.', 'PhD', 'MD'
   display_name: string | null;
   company: string | null;
   department: string | null;
   job_title: string | null;
-  phones: Array<{ label: string; value: string }>;
-  emails: Array<{ label: string; value: string }>;
-  /** 기존 메모 + 파싱되지 않고 보존된 부가 정보 */
+  phones: NormalizedPhone[];
+  emails: NormalizedEmail[];
   notes: string | null;
 
-  /** 정규화 메타데이터 (자동 반영 / 검토 분류용) */
   meta: {
     confidence: ConfidenceLevel;
-    confidence_score: number; // 0.00 ~ 1.00
+    confidence_score: number;
     needs_review: boolean;
     review_reason?: string | null;
     matched_company_id?: string | null;
+    matched_wikidata_qid?: string | null;
     matched_title_id?: string | null;
     signals_used: Array<
       | 'company_alias_db'
       | 'email_domain_db'
+      | 'domain_enrichment_cache'
+      | 'libphonenumber'
       | 'job_title_db'
       | 'batch_cluster_pattern'
       | 'llm_inference'
     >;
-    /** 원본에서 추출했지만 필드에 넣지 않고 notes에 보존한 조각 */
     unparsed_tokens?: string[];
   };
 }
