@@ -194,3 +194,78 @@ def find_safe_merge_candidates(results: list[dict[str, Any]]) -> list[dict[str, 
             _register(ids, "email", email)
 
     return candidates
+
+
+GROUP_LABELS = {
+    "ko": {
+        "needs_review": "Sheetly / 확인 필요",
+        "duplicates": "Sheetly / 중복·이직 확인",
+        "stale": "Sheetly / 오래된 연락처",
+        "spam": "Sheetly / 스팸·차단",
+    },
+    "en": {
+        "needs_review": "Sheetly / Needs Review",
+        "duplicates": "Sheetly / Duplicates & Job Changes",
+        "stale": "Sheetly / Stale Contacts (5y+)",
+        "spam": "Sheetly / Spam & Blocked",
+    },
+}
+
+
+def assign_review_groups(
+    results: list[dict[str, Any]],
+    merge_candidates: list[dict[str, Any]],
+    locale: str = "ko-KR",
+) -> list[dict[str, Any]]:
+    """
+    Assign each contact's `suggested_groups` and build a batch `google_contact_groups_plan`
+    ready for Google People API `contactGroups.create` + `contactGroups.members.modify`.
+    """
+    lang = "ko" if (locale or "").lower().startswith("ko") else "en"
+    labels = GROUP_LABELS[lang]
+
+    dup_ids: set[str] = set()
+    for mc in merge_candidates:
+        dup_ids.update(mc.get("contact_ids", []))
+
+    group_members: dict[str, list[str]] = {
+        "needs_review": [],
+        "duplicates": [],
+        "stale": [],
+        "spam": [],
+    }
+
+    for r in results:
+        cid = r["id"]
+        meta = r.get("meta") or {}
+        flags = set(meta.get("safety_flags") or [])
+        assigned: list[str] = []
+
+        if meta.get("needs_review"):
+            assigned.append(labels["needs_review"])
+            group_members["needs_review"].append(cid)
+        if cid in dup_ids:
+            assigned.append(labels["duplicates"])
+            group_members["duplicates"].append(cid)
+        if "stale_contact_5y_plus" in flags:
+            assigned.append(labels["stale"])
+            group_members["stale"].append(cid)
+        if r.get("contact_type") == "blocked_or_spam":
+            assigned.append(labels["spam"])
+            group_members["spam"].append(cid)
+
+        r["suggested_groups"] = assigned
+
+    plan: list[dict[str, Any]] = []
+    for key in ("needs_review", "duplicates", "stale", "spam"):
+        ids = group_members[key]
+        if ids:
+            plan.append(
+                {
+                    "group_key": key,
+                    "group_name": labels[key],
+                    "contact_ids": ids,
+                    "count": len(ids),
+                }
+            )
+    return plan

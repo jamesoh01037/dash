@@ -292,6 +292,8 @@ export interface NormalizedContactOutput {
   phones: NormalizedPhone[];
   emails: NormalizedEmail[];
   notes: string | null;
+  /** 나중에 편하게 검토할 수 있도록 제안된 Google Contacts 라벨 목록 */
+  suggested_groups?: string[];
   inferred_added_date?: {
     date: string;
     precision: 'day' | 'month';
@@ -344,6 +346,13 @@ export interface DuplicateMergeCandidate {
   recommendation: string;
 }
 
+export interface GoogleContactGroupPlan {
+  group_key: 'needs_review' | 'duplicates' | 'stale' | 'spam';
+  group_name: string;
+  contact_ids: string[];
+  count: number;
+}
+
 export interface BatchNormalizeResponse {
   request_id: string;
   job_id: string;
@@ -357,5 +366,7 @@ export interface BatchNormalizeResponse {
     duplicate_merge_count?: number;
   };
   duplicate_merge_candidates?: DuplicateMergeCandidate[];
+  /** Google People API `contactGroups.members.modify` 일괄 배정 계획 */
+  google_contact_groups_plan?: GoogleContactGroupPlan[];
   results: NormalizedContactOutput[];
 }

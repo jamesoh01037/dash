@@ -410,6 +410,16 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             self.assertEqual(merges[0]["contact_ids"], ["sf_07", "sf_08"])
             self.assertEqual(merges[0]["merge_type"], "career_change_or_concurrent")
 
+            # 9) Review groups plan automatically groups unresolved / duplicates / stale / spam
+            plan_by_key = {g["group_key"]: g for g in res["google_contact_groups_plan"]}
+            self.assertEqual(plan_by_key["needs_review"]["group_name"], "Sheetly / 확인 필요")
+            self.assertIn("sf_06", plan_by_key["needs_review"]["contact_ids"])
+            self.assertEqual(plan_by_key["duplicates"]["contact_ids"], ["sf_07", "sf_08"])
+            self.assertEqual(plan_by_key["stale"]["contact_ids"], ["sf_07"])
+            self.assertEqual(plan_by_key["spam"]["contact_ids"], ["sf_02"])
+            self.assertIn("Sheetly / 스팸·차단", by_id["sf_02"]["suggested_groups"])
+            self.assertIn("Sheetly / 중복·이직 확인", by_id["sf_07"]["suggested_groups"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

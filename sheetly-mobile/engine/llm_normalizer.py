@@ -20,6 +20,7 @@ from org_resolver import build_google_organizations_payload, build_org_notes_blo
 from place_classifier import classify_place_or_service
 from reference_matcher import ReferenceMatcher, norm_key
 from safety_guard import (
+    assign_review_groups,
     classify_protected_contact,
     detect_multi_person_contact,
     detect_surname_only_title,
@@ -630,8 +631,12 @@ class BatchNormalizationEngine:
                 fb["meta"]["review_reason"] = "LLM 응답에서 누락되어 1차 규칙 결과로 복구됨"
                 ordered_results.append(fb)
 
-        # Step 4: Safe Duplicate / Career-Change Detection (NEVER merges on name alone!)
+        # Step 4: Safe Duplicate / Career-Change Detection & Review Group Assignment
         merge_candidates = find_safe_merge_candidates(ordered_results)
+        req_locale = request.get("default_locale") or request.get("locale") or (
+            "ko-KR" if default_country == "KR" else "en-US"
+        )
+        groups_plan = assign_review_groups(ordered_results, merge_candidates, locale=req_locale)
 
         high = sum(1 for r in ordered_results if r["meta"]["confidence"] == "high")
         med = sum(1 for r in ordered_results if r["meta"]["confidence"] == "medium")
@@ -652,5 +657,6 @@ class BatchNormalizationEngine:
                 "duplicate_merge_count": len(merge_candidates),
             },
             "duplicate_merge_candidates": merge_candidates,
+            "google_contact_groups_plan": groups_plan,
             "results": ordered_results,
         }
