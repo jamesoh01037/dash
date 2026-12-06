@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+from candidate_collector import CandidateCollector
 from org_resolver import build_google_organizations_payload, build_org_notes_block
 from place_classifier import classify_place_or_service
 from reference_matcher import ReferenceMatcher, norm_key
@@ -560,8 +561,14 @@ def _call_gemini_chunk(
 
 
 class BatchNormalizationEngine:
-    def __init__(self, data_dir: Path, domain_cache: Any = None) -> None:
+    def __init__(
+        self,
+        data_dir: Path,
+        domain_cache: Any = None,
+        candidate_collector: CandidateCollector | None = None,
+    ) -> None:
         self.matcher = ReferenceMatcher(data_dir, domain_cache=domain_cache)
+        self.candidate_collector = candidate_collector or CandidateCollector(data_dir / "candidates.sqlite")
 
     def normalize_batch(
         self,
@@ -638,6 +645,16 @@ class BatchNormalizationEngine:
         )
         groups_plan = assign_review_groups(ordered_results, merge_candidates, locale=req_locale)
 
+        # Step 5: Zero-PII Self-Growing Candidate Collection (opt-out via collect_anonymous_candidates=False)
+        candidates_collected = 0
+        if options.get("collect_anonymous_candidates", True) and self.candidate_collector is not None:
+            anon_user = str(request.get("user_id") or request.get("request_id") or "anonymous")
+            candidates_collected = self.candidate_collector.ingest_batch_results(
+                ordered_results,
+                user_id=anon_user,
+                locale=req_locale,
+            )
+
         high = sum(1 for r in ordered_results if r["meta"]["confidence"] == "high")
         med = sum(1 for r in ordered_results if r["meta"]["confidence"] == "medium")
         low = sum(1 for r in ordered_results if r["meta"]["confidence"] == "low")
@@ -655,6 +672,7 @@ class BatchNormalizationEngine:
                 "low_confidence": low,
                 "needs_review_count": review,
                 "duplicate_merge_count": len(merge_candidates),
+                "candidates_collected": candidates_collected,
             },
             "duplicate_merge_candidates": merge_candidates,
             "google_contact_groups_plan": groups_plan,

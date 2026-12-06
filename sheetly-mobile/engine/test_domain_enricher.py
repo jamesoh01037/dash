@@ -12,6 +12,7 @@ ENGINE_DIR = Path(__file__).resolve().parent
 DATA_DIR = ENGINE_DIR.parent / "data"
 sys.path.insert(0, str(ENGINE_DIR))
 
+from candidate_collector import CandidateCollector
 from domain_enricher import DomainEnrichmentCache, is_safe_public_domain, parse_html_metadata
 from llm_normalizer import BatchNormalizationEngine
 
@@ -419,6 +420,54 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             self.assertEqual(plan_by_key["spam"]["contact_ids"], ["sf_02"])
             self.assertIn("Sheetly / 스팸·차단", by_id["sf_02"]["suggested_groups"])
             self.assertIn("Sheetly / 중복·이직 확인", by_id["sf_07"]["suggested_groups"])
+
+    def test_self_growing_candidate_collector_and_quality_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = DomainEnrichmentCache(Path(tmp) / "cache.sqlite")
+            collector = CandidateCollector(Path(tmp) / "candidates.sqlite")
+            engine = BatchNormalizationEngine(DATA_DIR, domain_cache=cache, candidate_collector=collector)
+
+            # User A submits 2 contacts from unregistered startup 'NovaAI' (@nova-ai.io)
+            # -> occurrence_count=2, but distinct_user_count MUST stay 1!
+            engine.normalize_batch(
+                {
+                    "request_id": "req_u1",
+                    "user_id": "user_a",
+                    "default_country_code": "KR",
+                    "contacts": [
+                        {"id": "c1", "display_name": "김서연 NovaAI PM", "emails": [{"value": "sy@nova-ai.io"}]},
+                        {"id": "c2", "display_name": "박도현 NovaAI 개발자", "emails": [{"value": "dh@nova-ai.io"}]},
+                    ],
+                },
+                mode="deterministic",
+            )
+            self.assertEqual(collector.get_promotable_candidates(min_distinct_users=3), [])
+
+            # User B and User C also normalize contacts from 'NovaAI' (@nova-ai.io)
+            for uid in ("user_b", "user_c"):
+                engine.normalize_batch(
+                    {
+                        "request_id": f"req_{uid}",
+                        "user_id": uid,
+                        "default_country_code": "KR",
+                        "contacts": [
+                            {"id": f"c_{uid}", "display_name": "이준호 NovaAI 대표", "emails": [{"value": "ceo@nova-ai.io"}]}
+                        ],
+                    },
+                    mode="deterministic",
+                )
+
+            # Now distinct_user_count == 3 -> passes Quality Gate!
+            promotable = collector.get_promotable_candidates(min_distinct_users=3, min_confidence=0.80)
+            self.assertEqual(len(promotable), 1)
+            self.assertEqual(promotable[0]["suggested_canonical"], "NovaAI")
+            self.assertEqual(promotable[0]["supporting_domain"], "nova-ai.io")
+            self.assertEqual(promotable[0]["distinct_user_count"], 3)
+            self.assertEqual(promotable[0]["occurrence_count"], 4)
+
+            exported = collector.export_promotable_companies(min_distinct_users=3, min_confidence=0.80)
+            self.assertEqual(exported[0]["canonical_name"], "NovaAI")
+            self.assertEqual(exported[0]["email_domains"], ["nova-ai.io"])
 
 
 if __name__ == "__main__":
