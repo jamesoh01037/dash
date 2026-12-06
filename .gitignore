@@ -35,4 +35,4 @@ next-env.d.ts
 
 # local tools & data
 .tools/
-data/
+/data/

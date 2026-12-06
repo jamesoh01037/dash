@@ -1,0 +1,2 @@
+# Ignore large downloaded public CSVs (e.g., NPS workplaces)
+data/raw/

@@ -1,0 +1,251 @@
+{
+  "description": "Sheetly Mobile 배치 연락처 정규화 입출력 샘플 (실제 한국 연락처 엣지케이스 8건)",
+  "request": {
+    "request_id": "req_20261206_001",
+    "source": "ios_contacts",
+    "locale": "ko-KR",
+    "options": {
+      "expand_company_aliases": true,
+      "strip_honorifics": true,
+      "format_phones": true,
+      "preserve_unparsed_in_notes": true
+    },
+    "contacts": [
+      {
+        "id": "cnt_001",
+        "display_name": "김철수 삼전 무선사업부 부장님",
+        "phones": [{ "label": "mobile", "value": "01012345678" }],
+        "emails": [{ "label": "work", "value": "cs.kim@samsung.com" }],
+        "notes": "CES 미팅에서 인사"
+      },
+      {
+        "id": "cnt_002",
+        "display_name": "박영희(토스 PO)",
+        "phones": [{ "label": "mobile", "value": "010-9876-5432" }],
+        "emails": [{ "label": "work", "value": "yh.park@toss.im" }]
+      },
+      {
+        "id": "cnt_003",
+        "display_name": "정수진 세종 변호사님",
+        "phones": [{ "label": "mobile", "value": "010.2222.3333" }],
+        "emails": [{ "label": "work", "value": "sjjung@shinkim.com" }]
+      },
+      {
+        "id": "cnt_004",
+        "display_name": "이민수 ㅅㅅ 과장",
+        "phones": [{ "label": "mobile", "value": "010-3333-4444" }],
+        "emails": [{ "label": "personal", "value": "minsu88@naver.com" }]
+      },
+      {
+        "id": "cnt_005",
+        "display_name": "최지훈 ABC 대표",
+        "phones": [{ "label": "mobile", "value": "010-5555-6666" }],
+        "emails": [{ "label": "work", "value": "ceo@abc-labs.co.kr" }]
+      },
+      {
+        "id": "cnt_006",
+        "display_name": "김기사 대리운전 강남",
+        "phones": [{ "label": "mobile", "value": "010-7777-8888" }]
+      },
+      {
+        "id": "cnt_007",
+        "display_name": "강남 세브란스 치과 예약",
+        "phones": [{ "label": "work", "value": "025551234" }]
+      },
+      {
+        "id": "cnt_008",
+        "display_name": "대학동기 홍길동(배민)",
+        "phones": [{ "label": "mobile", "value": "010-9999-0000" }],
+        "emails": [{ "label": "personal", "value": "gildong@gmail.com" }]
+      }
+    ]
+  },
+  "expected_response": {
+    "request_id": "req_20261206_001",
+    "job_id": "job_9f8e7d6c",
+    "status": "completed",
+    "summary": {
+      "total": 8,
+      "high_confidence": 6,
+      "medium_confidence": 1,
+      "low_confidence": 1,
+      "needs_review_count": 2
+    },
+    "results": [
+      {
+        "id": "cnt_001",
+        "contact_type": "person",
+        "family_name": "김",
+        "given_name": "철수",
+        "display_name": "김철수",
+        "company": "삼성전자",
+        "department": "무선사업부",
+        "job_title": "부장",
+        "phones": [{ "label": "mobile", "value": "010-1234-5678" }],
+        "emails": [{ "label": "work", "value": "cs.kim@samsung.com" }],
+        "notes": "CES 미팅에서 인사",
+        "meta": {
+          "confidence": "high",
+          "confidence_score": 0.98,
+          "needs_review": false,
+          "matched_company_id": "cmp_samsung_electronics",
+          "matched_title_id": "ttl_general_manager",
+          "signals_used": ["company_alias_db", "email_domain_db", "job_title_db"]
+        }
+      },
+      {
+        "id": "cnt_002",
+        "contact_type": "person",
+        "family_name": "박",
+        "given_name": "영희",
+        "display_name": "박영희",
+        "company": "비바리퍼블리카",
+        "department": null,
+        "job_title": "PM",
+        "phones": [{ "label": "mobile", "value": "010-9876-5432" }],
+        "emails": [{ "label": "work", "value": "yh.park@toss.im" }],
+        "notes": "원본 표기: 토스 PO",
+        "meta": {
+          "confidence": "high",
+          "confidence_score": 0.97,
+          "needs_review": false,
+          "matched_company_id": "cmp_viva_republica",
+          "matched_title_id": "ttl_pm",
+          "signals_used": ["company_alias_db", "email_domain_db", "job_title_db"]
+        }
+      },
+      {
+        "id": "cnt_003",
+        "contact_type": "person",
+        "family_name": "정",
+        "given_name": "수진",
+        "display_name": "정수진",
+        "company": "법무법인 세종",
+        "department": null,
+        "job_title": "변호사",
+        "phones": [{ "label": "mobile", "value": "010-2222-3333" }],
+        "emails": [{ "label": "work", "value": "sjjung@shinkim.com" }],
+        "notes": null,
+        "meta": {
+          "confidence": "high",
+          "confidence_score": 0.99,
+          "needs_review": false,
+          "matched_company_id": "cmp_shinkim",
+          "matched_title_id": "ttl_lawyer",
+          "signals_used": ["company_alias_db", "email_domain_db", "job_title_db"]
+        }
+      },
+      {
+        "id": "cnt_004",
+        "contact_type": "person",
+        "family_name": "이",
+        "given_name": "민수",
+        "display_name": "이민수",
+        "company": null,
+        "department": null,
+        "job_title": "과장",
+        "phones": [{ "label": "mobile", "value": "010-3333-4444" }],
+        "emails": [{ "label": "personal", "value": "minsu88@naver.com" }],
+        "notes": "미확인 회사 약어: ㅅㅅ",
+        "meta": {
+          "confidence": "low",
+          "confidence_score": 0.45,
+          "needs_review": true,
+          "review_reason": "'ㅅㅅ'은 모호한 초성 약어(삼성전자 등 후보 존재)이며, 개인 이메일(naver.com)이라 회사 확정이 불가능합니다.",
+          "matched_company_id": null,
+          "matched_title_id": "ttl_manager_rank",
+          "signals_used": ["job_title_db", "llm_inference"],
+          "unparsed_tokens": ["ㅅㅅ"]
+        }
+      },
+      {
+        "id": "cnt_005",
+        "contact_type": "person",
+        "family_name": "최",
+        "given_name": "지훈",
+        "display_name": "최지훈",
+        "company": "ABC",
+        "department": null,
+        "job_title": "대표이사",
+        "phones": [{ "label": "mobile", "value": "010-5555-6666" }],
+        "emails": [{ "label": "work", "value": "ceo@abc-labs.co.kr" }],
+        "notes": null,
+        "meta": {
+          "confidence": "medium",
+          "confidence_score": 0.82,
+          "needs_review": true,
+          "review_reason": "회사명 'ABC'는 사전에 미등록된 회사입니다(이메일 도메인: abc-labs.co.kr). 정식 상호 확인 권장.",
+          "matched_company_id": null,
+          "matched_title_id": "ttl_ceo",
+          "signals_used": ["job_title_db", "llm_inference"]
+        }
+      },
+      {
+        "id": "cnt_006",
+        "contact_type": "service",
+        "family_name": null,
+        "given_name": null,
+        "display_name": "김기사 대리운전",
+        "company": "김기사 대리운전",
+        "department": null,
+        "job_title": null,
+        "phones": [{ "label": "mobile", "value": "010-7777-8888" }],
+        "emails": [],
+        "notes": "지역: 강남",
+        "meta": {
+          "confidence": "high",
+          "confidence_score": 0.94,
+          "needs_review": false,
+          "matched_company_id": null,
+          "matched_title_id": null,
+          "signals_used": ["job_title_db", "llm_inference"],
+          "unparsed_tokens": ["강남"]
+        }
+      },
+      {
+        "id": "cnt_007",
+        "contact_type": "business_or_place",
+        "family_name": null,
+        "given_name": null,
+        "display_name": "강남 세브란스 치과",
+        "company": "강남 세브란스 치과",
+        "department": null,
+        "job_title": null,
+        "phones": [{ "label": "work", "value": "02-555-1234" }],
+        "emails": [],
+        "notes": "예약",
+        "meta": {
+          "confidence": "high",
+          "confidence_score": 0.95,
+          "needs_review": false,
+          "matched_company_id": null,
+          "matched_title_id": null,
+          "signals_used": ["llm_inference"],
+          "unparsed_tokens": ["예약"]
+        }
+      },
+      {
+        "id": "cnt_008",
+        "contact_type": "person",
+        "family_name": "홍",
+        "given_name": "길동",
+        "display_name": "홍길동",
+        "company": "우아한형제들",
+        "department": null,
+        "job_title": null,
+        "phones": [{ "label": "mobile", "value": "010-9999-0000" }],
+        "emails": [{ "label": "personal", "value": "gildong@gmail.com" }],
+        "notes": "대학동기 (원본 표기: 배민)",
+        "meta": {
+          "confidence": "high",
+          "confidence_score": 0.95,
+          "needs_review": false,
+          "matched_company_id": "cmp_woowahan",
+          "matched_title_id": null,
+          "signals_used": ["company_alias_db", "llm_inference"],
+          "unparsed_tokens": ["대학동기"]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,5113 @@
+{
+  "schema_version": "1.1.0",
+  "updated_at": "2026-12-06",
+  "public_email_domains": [
+    "gmail.com",
+    "googlemail.com",
+    "naver.com",
+    "daum.net",
+    "hanmail.net",
+    "kakao.com",
+    "nate.com",
+    "icloud.com",
+    "me.com",
+    "mac.com",
+    "outlook.com",
+    "hotmail.com",
+    "live.com",
+    "yahoo.com",
+    "yahoo.co.kr",
+    "korea.com",
+    "dreamwiz.com",
+    "chol.com",
+    "empal.com",
+    "proton.me",
+    "protonmail.com"
+  ],
+  "companies": [
+    {
+      "id": "cmp_samsung_electronics",
+      "canonical_name": "삼성전자",
+      "canonical_name_en": "Samsung Electronics",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "삼전",
+        "삼성전자(주)",
+        "Samsung Electronics",
+        "SEC",
+        "삼성반도체",
+        "삼성DS",
+        "삼성DX",
+        "삼성무선"
+      ],
+      "ambiguous_aliases": [
+        "삼성",
+        "ㅅㅅ",
+        "Samsung"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ],
+      "disambiguation_note": "'삼전'은 삼전동(지역명)과 혼동 주의. '삼성' 단독 표기는 계열사 구분이 안 되면 이메일/문맥 확인 필요."
+    },
+    {
+      "id": "cmp_samsung_sds",
+      "canonical_name": "삼성SDS",
+      "canonical_name_en": "Samsung SDS",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "삼성에스디에스",
+        "삼성SDS(주)",
+        "SDS",
+        "Samsung SDS"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_sdi",
+      "canonical_name": "삼성SDI",
+      "canonical_name_en": "Samsung SDI",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "삼성에스디아이",
+        "SDI",
+        "Samsung SDI"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_cnt",
+      "canonical_name": "삼성물산",
+      "canonical_name_en": "Samsung C&T",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "삼물",
+        "삼성물산(주)",
+        "Samsung C&T",
+        "삼성건설",
+        "제일모직"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_biologics",
+      "canonical_name": "삼성바이오로직스",
+      "canonical_name_en": "Samsung Biologics",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "삼바",
+        "삼성바이오",
+        "Samsung Biologics"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_motor",
+      "canonical_name": "현대자동차",
+      "canonical_name_en": "Hyundai Motor Company",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_auto",
+      "country_code": "KR",
+      "aliases": [
+        "현대차",
+        "현차",
+        "HMC",
+        "Hyundai Motor",
+        "현대자동차(주)"
+      ],
+      "ambiguous_aliases": [
+        "현대",
+        "Hyundai"
+      ],
+      "email_domains": [
+        "hyundai.com"
+      ],
+      "disambiguation_note": "'현대' 단독은 현대백화점·현대중공업·현대건설 등과 혼동 가능."
+    },
+    {
+      "id": "cmp_kia",
+      "canonical_name": "기아",
+      "canonical_name_en": "Kia Corporation",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_auto",
+      "country_code": "KR",
+      "aliases": [
+        "기아차",
+        "기아자동차",
+        "KIA",
+        "Kia Motors",
+        "기아(주)"
+      ],
+      "email_domains": [
+        "kia.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_mobis",
+      "canonical_name": "현대모비스",
+      "canonical_name_en": "Hyundai Mobis",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_auto",
+      "country_code": "KR",
+      "aliases": [
+        "모비스",
+        "현모",
+        "MOBIS",
+        "Hyundai Mobis"
+      ],
+      "email_domains": [
+        "mobis.co.kr",
+        "mobis.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_autoever",
+      "canonical_name": "현대오토에버",
+      "canonical_name_en": "Hyundai AutoEver",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_auto",
+      "country_code": "KR",
+      "aliases": [
+        "오토에버",
+        "현오",
+        "AutoEver",
+        "Hyundai AutoEver"
+      ],
+      "email_domains": [
+        "hyundai-autoever.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_enc",
+      "canonical_name": "현대건설",
+      "canonical_name_en": "Hyundai E&C",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "현건",
+        "Hyundai E&C",
+        "HDEC",
+        "현대건설(주)"
+      ],
+      "email_domains": [
+        "hdec.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_sk_hynix",
+      "canonical_name": "SK하이닉스",
+      "canonical_name_en": "SK hynix",
+      "group_name": "SK그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "하닉",
+        "하이닉스",
+        "SK하닉",
+        "에스케이하이닉스",
+        "SK hynix",
+        "Hynix"
+      ],
+      "email_domains": [
+        "sk.com",
+        "skhynix.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_sk_telecom",
+      "canonical_name": "SK텔레콤",
+      "canonical_name_en": "SK Telecom",
+      "group_name": "SK그룹",
+      "category": "conglomerate_telecom",
+      "country_code": "KR",
+      "aliases": [
+        "SKT",
+        "에스케이텔레콤",
+        "에스케이티",
+        "SK Telecom",
+        "스크"
+      ],
+      "email_domains": [
+        "sk.com",
+        "sktelecom.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_sk_innovation",
+      "canonical_name": "SK이노베이션",
+      "canonical_name_en": "SK Innovation",
+      "group_name": "SK그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "SK이노",
+        "SKI",
+        "에스케이이노베이션",
+        "SK에너지"
+      ],
+      "email_domains": [
+        "sk.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_sk_cnc",
+      "canonical_name": "SK C&C",
+      "canonical_name_en": "SK C&C",
+      "group_name": "SK그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "SK씨앤씨",
+        "에스케이씨앤씨",
+        "SK(주) C&C",
+        "SKCnC"
+      ],
+      "email_domains": [
+        "sk.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_electronics",
+      "canonical_name": "LG전자",
+      "canonical_name_en": "LG Electronics",
+      "group_name": "LG그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "엘전",
+        "엘지전자",
+        "LGE",
+        "LG Electronics",
+        "LG전자(주)"
+      ],
+      "ambiguous_aliases": [
+        "LG",
+        "엘지"
+      ],
+      "email_domains": [
+        "lge.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_energy_solution",
+      "canonical_name": "LG에너지솔루션",
+      "canonical_name_en": "LG Energy Solution",
+      "group_name": "LG그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "엔솔",
+        "엘지엔솔",
+        "LG엔솔",
+        "LGES",
+        "LG Energy Solution"
+      ],
+      "email_domains": [
+        "lgensol.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_chem",
+      "canonical_name": "LG화학",
+      "canonical_name_en": "LG Chem",
+      "group_name": "LG그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "엘화",
+        "엘지화학",
+        "LG Chem",
+        "LGC"
+      ],
+      "email_domains": [
+        "lgchem.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_cns",
+      "canonical_name": "LG CNS",
+      "canonical_name_en": "LG CNS",
+      "group_name": "LG그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "엘지씨엔에스",
+        "LGCNS",
+        "씨엔에스",
+        "CNS"
+      ],
+      "email_domains": [
+        "lgcns.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_uplus",
+      "canonical_name": "LG유플러스",
+      "canonical_name_en": "LG Uplus",
+      "group_name": "LG그룹",
+      "category": "conglomerate_telecom",
+      "country_code": "KR",
+      "aliases": [
+        "LGU+",
+        "유플러스",
+        "엘지유플러스",
+        "U+",
+        "LG Uplus",
+        "유플"
+      ],
+      "email_domains": [
+        "lguplus.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_lg_display",
+      "canonical_name": "LG디스플레이",
+      "canonical_name_en": "LG Display",
+      "group_name": "LG그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "LGD",
+        "엘디",
+        "엘지디스플레이",
+        "LG Display"
+      ],
+      "email_domains": [
+        "lgdisplay.com"
+      ]
+    },
+    {
+      "id": "cmp_kt",
+      "canonical_name": "KT",
+      "canonical_name_en": "KT Corporation",
+      "group_name": "KT그룹",
+      "category": "conglomerate_telecom",
+      "country_code": "KR",
+      "aliases": [
+        "케이티",
+        "한국통신",
+        "KT(주)",
+        "KT Corp"
+      ],
+      "email_domains": [
+        "kt.com"
+      ]
+    },
+    {
+      "id": "cmp_posco",
+      "canonical_name": "포스코",
+      "canonical_name_en": "POSCO",
+      "group_name": "포스코그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "POSCO",
+        "포스코홀딩스",
+        "포항제철",
+        "포철"
+      ],
+      "email_domains": [
+        "posco.com",
+        "posco-inc.com"
+      ]
+    },
+    {
+      "id": "cmp_hanwha",
+      "canonical_name": "한화",
+      "canonical_name_en": "Hanwha",
+      "group_name": "한화그룹",
+      "category": "conglomerate_general",
+      "country_code": "KR",
+      "aliases": [
+        "(주)한화",
+        "한화그룹",
+        "Hanwha"
+      ],
+      "email_domains": [
+        "hanwha.com"
+      ],
+      "shared_group_domains": [
+        "hanwha.com"
+      ]
+    },
+    {
+      "id": "cmp_hanwha_aerospace",
+      "canonical_name": "한화에어로스페이스",
+      "canonical_name_en": "Hanwha Aerospace",
+      "group_name": "한화그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "한화에어로",
+        "에어로스페이스",
+        "Hanwha Aerospace"
+      ],
+      "email_domains": [
+        "hanwha.com"
+      ],
+      "shared_group_domains": [
+        "hanwha.com"
+      ]
+    },
+    {
+      "id": "cmp_lotte_shopping",
+      "canonical_name": "롯데쇼핑",
+      "canonical_name_en": "Lotte Shopping",
+      "group_name": "롯데그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "롯데백화점",
+        "롯데마트",
+        "롯백",
+        "Lotte Shopping"
+      ],
+      "ambiguous_aliases": [
+        "롯데",
+        "Lotte"
+      ],
+      "email_domains": [
+        "lotte.net"
+      ],
+      "shared_group_domains": [
+        "lotte.net"
+      ]
+    },
+    {
+      "id": "cmp_shinsegae",
+      "canonical_name": "신세계",
+      "canonical_name_en": "Shinsegae",
+      "group_name": "신세계그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "신세계백화점",
+        "신백",
+        "SSG",
+        "이마트",
+        "Shinsegae"
+      ],
+      "email_domains": [
+        "shinsegae.com",
+        "emart.com",
+        "ssg.com"
+      ]
+    },
+    {
+      "id": "cmp_cj_cheiljedang",
+      "canonical_name": "CJ제일제당",
+      "canonical_name_en": "CJ CheilJedang",
+      "group_name": "CJ그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "제일제당",
+        "씨제이제일제당",
+        "CJCJ",
+        "CJ CheilJedang"
+      ],
+      "ambiguous_aliases": [
+        "CJ",
+        "씨제이"
+      ],
+      "email_domains": [
+        "cj.net"
+      ],
+      "shared_group_domains": [
+        "cj.net"
+      ]
+    },
+    {
+      "id": "cmp_cj_enm",
+      "canonical_name": "CJ ENM",
+      "canonical_name_en": "CJ ENM",
+      "group_name": "CJ그룹",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "씨제이이엔엠",
+        "CJ이엔엠",
+        "CJ E&M",
+        "tvN"
+      ],
+      "email_domains": [
+        "cj.net"
+      ],
+      "shared_group_domains": [
+        "cj.net"
+      ]
+    },
+    {
+      "id": "cmp_cj_oliveyoung",
+      "canonical_name": "CJ올리브영",
+      "canonical_name_en": "CJ Olive Young",
+      "group_name": "CJ그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "올리브영",
+        "올영",
+        "Olive Young",
+        "OliveYoung"
+      ],
+      "email_domains": [
+        "cj.net"
+      ],
+      "shared_group_domains": [
+        "cj.net"
+      ]
+    },
+    {
+      "id": "cmp_gs_retail",
+      "canonical_name": "GS리테일",
+      "canonical_name_en": "GS Retail",
+      "group_name": "GS그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "지에스리테일",
+        "GS25",
+        "GS홈쇼핑",
+        "GS Retail"
+      ],
+      "email_domains": [
+        "gsretail.com"
+      ]
+    },
+    {
+      "id": "cmp_gs_caltex",
+      "canonical_name": "GS칼텍스",
+      "canonical_name_en": "GS Caltex",
+      "group_name": "GS그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "지에스칼텍스",
+        "GS Caltex",
+        "GSC"
+      ],
+      "email_domains": [
+        "gscaltex.com"
+      ]
+    },
+    {
+      "id": "cmp_hd_hyundai",
+      "canonical_name": "HD현대중공업",
+      "canonical_name_en": "HD Hyundai Heavy Industries",
+      "group_name": "HD현대그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "현대중공업",
+        "현중",
+        "HD현대",
+        "HHI",
+        "HD Hyundai"
+      ],
+      "email_domains": [
+        "hd.com",
+        "hhi.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_doosan_enerbility",
+      "canonical_name": "두산에너빌리티",
+      "canonical_name_en": "Doosan Enerbility",
+      "group_name": "두산그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "두산중공업",
+        "두중",
+        "두산에너",
+        "Doosan Enerbility"
+      ],
+      "ambiguous_aliases": [
+        "두산",
+        "Doosan"
+      ],
+      "email_domains": [
+        "doosan.com"
+      ],
+      "shared_group_domains": [
+        "doosan.com"
+      ]
+    },
+    {
+      "id": "cmp_korean_air",
+      "canonical_name": "대한항공",
+      "canonical_name_en": "Korean Air",
+      "group_name": "한진그룹",
+      "category": "conglomerate_general",
+      "country_code": "KR",
+      "aliases": [
+        "KAL",
+        "대항",
+        "Korean Air",
+        "대한항공(주)"
+      ],
+      "email_domains": [
+        "koreanair.com"
+      ]
+    },
+    {
+      "id": "cmp_amorepacific",
+      "canonical_name": "아모레퍼시픽",
+      "canonical_name_en": "Amorepacific",
+      "group_name": "아모레퍼시픽그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "아모레",
+        "Amorepacific",
+        "AP"
+      ],
+      "ambiguous_aliases": [
+        "태평양"
+      ],
+      "email_domains": [
+        "amorepacific.com"
+      ],
+      "disambiguation_note": "'태평양'은 아모레퍼시픽(구 상호)과 법무법인 태평양(BKL)이 충돌하므로 변호사/이메일 문맥 확인 필요."
+    },
+    {
+      "id": "cmp_naver",
+      "canonical_name": "네이버",
+      "canonical_name_en": "NAVER",
+      "group_name": "네이버",
+      "category": "tech_platform",
+      "country_code": "KR",
+      "aliases": [
+        "NAVER",
+        "네이버(주)",
+        "NHN(구)",
+        "네이버클라우드",
+        "네이버웹툰",
+        "네이버파이낸셜",
+        "네파"
+      ],
+      "email_domains": [
+        "navercorp.com",
+        "naverlabs.com",
+        "webtoonscorp.com",
+        "ncloud.com"
+      ],
+      "disambiguation_note": "'naver.com'은 일반 무료 이메일이므로 회사 추론에 사용 금지. 반드시 'navercorp.com' 등 법인 도메인만 사용."
+    },
+    {
+      "id": "cmp_kakao",
+      "canonical_name": "카카오",
+      "canonical_name_en": "Kakao",
+      "group_name": "카카오",
+      "category": "tech_platform",
+      "country_code": "KR",
+      "aliases": [
+        "Kakao",
+        "(주)카카오",
+        "카카오엔터",
+        "카카오엔터테인먼트",
+        "카카오모빌리티",
+        "카카오페이",
+        "카모",
+        "카페"
+      ],
+      "email_domains": [
+        "kakaocorp.com",
+        "kakaoenterprise.com",
+        "kakaomobility.com",
+        "kakaopaycorp.com",
+        "kakaoent.com"
+      ],
+      "disambiguation_note": "'kakao.com'은 일반 개인 이메일이므로 회사 추론 금지. 'kakaocorp.com' 등만 사용."
+    },
+    {
+      "id": "cmp_line_plus",
+      "canonical_name": "라인플러스",
+      "canonical_name_en": "LINE Plus",
+      "group_name": "LY Corporation",
+      "category": "tech_platform",
+      "country_code": "KR",
+      "aliases": [
+        "라인",
+        "LINE",
+        "LINE Plus",
+        "라인파이낸셜",
+        "라인스튜디오"
+      ],
+      "email_domains": [
+        "linecorp.com"
+      ]
+    },
+    {
+      "id": "cmp_coupang",
+      "canonical_name": "쿠팡",
+      "canonical_name_en": "Coupang",
+      "category": "tech_platform",
+      "country_code": "KR",
+      "aliases": [
+        "Coupang",
+        "쿠팡(주)",
+        "쿠팡이츠",
+        "쿠팡플레이",
+        "쿠팡풀필먼트"
+      ],
+      "email_domains": [
+        "coupang.com"
+      ]
+    },
+    {
+      "id": "cmp_woowahan",
+      "canonical_name": "우아한형제들",
+      "canonical_name_en": "Woowa Brothers",
+      "category": "tech_platform",
+      "country_code": "KR",
+      "aliases": [
+        "배민",
+        "배달의민족",
+        "우형",
+        "우아한청년들",
+        "Woowa Brothers",
+        "Baemin"
+      ],
+      "email_domains": [
+        "woowahan.com"
+      ]
+    },
+    {
+      "id": "cmp_viva_republica",
+      "canonical_name": "비바리퍼블리카",
+      "canonical_name_en": "Viva Republica",
+      "group_name": "토스",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "토스",
+        "Toss",
+        "토스페이먼츠",
+        "토스증권",
+        "토스플레이스",
+        "Viva Republica"
+      ],
+      "email_domains": [
+        "toss.im",
+        "tosspayments.com",
+        "tossinvest.com"
+      ]
+    },
+    {
+      "id": "cmp_daangn",
+      "canonical_name": "당근",
+      "canonical_name_en": "Karrot",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "당근마켓",
+        "당근페이",
+        "Karrot",
+        "Daangn",
+        "당근(주)"
+      ],
+      "email_domains": [
+        "daangn.com",
+        "daangnpay.com"
+      ]
+    },
+    {
+      "id": "cmp_yanolja",
+      "canonical_name": "야놀자",
+      "canonical_name_en": "Yanolja",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Yanolja",
+        "야놀자클라우드",
+        "놀유니버스",
+        "인터파크트리플"
+      ],
+      "email_domains": [
+        "yanolja.com"
+      ]
+    },
+    {
+      "id": "cmp_kurly",
+      "canonical_name": "컬리",
+      "canonical_name_en": "Kurly",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "마켓컬리",
+        "Kurly",
+        "Market Kurly",
+        "(주)컬리"
+      ],
+      "email_domains": [
+        "kurlycorp.com"
+      ]
+    },
+    {
+      "id": "cmp_musinsa",
+      "canonical_name": "무신사",
+      "canonical_name_en": "Musinsa",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Musinsa",
+        "무신사(주)",
+        "29CM",
+        "솔드아웃"
+      ],
+      "email_domains": [
+        "musinsa.com"
+      ]
+    },
+    {
+      "id": "cmp_zigbang",
+      "canonical_name": "직방",
+      "canonical_name_en": "Zigbang",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Zigbang",
+        "호갱노노",
+        "(주)직방"
+      ],
+      "email_domains": [
+        "zigbang.com"
+      ]
+    },
+    {
+      "id": "cmp_socar",
+      "canonical_name": "쏘카",
+      "canonical_name_en": "SOCAR",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "SOCAR",
+        "소카",
+        "타다",
+        "모두의주차장"
+      ],
+      "email_domains": [
+        "socar.kr"
+      ]
+    },
+    {
+      "id": "cmp_bucketplace",
+      "canonical_name": "버킷플레이스",
+      "canonical_name_en": "Bucketplace",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "오늘의집",
+        "오집",
+        "Ohouse",
+        "Bucketplace"
+      ],
+      "email_domains": [
+        "bucketplace.net"
+      ]
+    },
+    {
+      "id": "cmp_dunamu",
+      "canonical_name": "두나무",
+      "canonical_name_en": "Dunamu",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "업비트",
+        "Upbit",
+        "Dunamu",
+        "증권플러스"
+      ],
+      "email_domains": [
+        "dunamu.com"
+      ]
+    },
+    {
+      "id": "cmp_bithumb",
+      "canonical_name": "빗썸",
+      "canonical_name_en": "Bithumb",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "빗썸코리아",
+        "Bithumb"
+      ],
+      "email_domains": [
+        "bithumbcorp.com"
+      ]
+    },
+    {
+      "id": "cmp_sendbird",
+      "canonical_name": "센드버드",
+      "canonical_name_en": "Sendbird",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Sendbird",
+        "센드버드코리아"
+      ],
+      "email_domains": [
+        "sendbird.com"
+      ]
+    },
+    {
+      "id": "cmp_rebellions",
+      "canonical_name": "리벨리온",
+      "canonical_name_en": "Rebellions",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Rebellions",
+        "사피온"
+      ],
+      "email_domains": [
+        "rebellions.ai"
+      ]
+    },
+    {
+      "id": "cmp_upstage",
+      "canonical_name": "업스테이지",
+      "canonical_name_en": "Upstage",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Upstage",
+        "업스테이지AI"
+      ],
+      "email_domains": [
+        "upstage.ai"
+      ]
+    },
+    {
+      "id": "cmp_ridi",
+      "canonical_name": "리디",
+      "canonical_name_en": "RIDI",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "리디북스",
+        "RIDI",
+        "만타"
+      ],
+      "email_domains": [
+        "ridi.com"
+      ]
+    },
+    {
+      "id": "cmp_nexon",
+      "canonical_name": "넥슨",
+      "canonical_name_en": "NEXON",
+      "category": "tech_game",
+      "country_code": "KR",
+      "aliases": [
+        "넥슨코리아",
+        "NEXON",
+        "네오플",
+        "넥슨게임즈"
+      ],
+      "email_domains": [
+        "nexon.co.kr",
+        "nexon.com"
+      ]
+    },
+    {
+      "id": "cmp_ncsoft",
+      "canonical_name": "엔씨소프트",
+      "canonical_name_en": "NCSOFT",
+      "category": "tech_game",
+      "country_code": "KR",
+      "aliases": [
+        "엔씨",
+        "NC",
+        "NCSOFT",
+        "NC소프트"
+      ],
+      "email_domains": [
+        "ncsoft.com"
+      ]
+    },
+    {
+      "id": "cmp_netmarble",
+      "canonical_name": "넷마블",
+      "canonical_name_en": "Netmarble",
+      "category": "tech_game",
+      "country_code": "KR",
+      "aliases": [
+        "Netmarble",
+        "넷마블게임즈",
+        "넷마블에프앤씨"
+      ],
+      "email_domains": [
+        "netmarble.com"
+      ]
+    },
+    {
+      "id": "cmp_krafton",
+      "canonical_name": "크래프톤",
+      "canonical_name_en": "KRAFTON",
+      "category": "tech_game",
+      "country_code": "KR",
+      "aliases": [
+        "KRAFTON",
+        "블루홀",
+        "펍지",
+        "PUBG"
+      ],
+      "email_domains": [
+        "krafton.com"
+      ]
+    },
+    {
+      "id": "cmp_smilegate",
+      "canonical_name": "스마일게이트",
+      "canonical_name_en": "Smilegate",
+      "category": "tech_game",
+      "country_code": "KR",
+      "aliases": [
+        "스게",
+        "스마게",
+        "Smilegate"
+      ],
+      "email_domains": [
+        "smilegate.com"
+      ]
+    },
+    {
+      "id": "cmp_kb_kookmin",
+      "canonical_name": "KB국민은행",
+      "canonical_name_en": "KB Kookmin Bank",
+      "group_name": "KB금융그룹",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "국민은행",
+        "국은",
+        "KB은행",
+        "KB국민",
+        "Kookmin Bank"
+      ],
+      "ambiguous_aliases": [
+        "KB",
+        "국민"
+      ],
+      "email_domains": [
+        "kbfg.com",
+        "kbstar.com"
+      ],
+      "shared_group_domains": [
+        "kbfg.com"
+      ]
+    },
+    {
+      "id": "cmp_shinhan_bank",
+      "canonical_name": "신한은행",
+      "canonical_name_en": "Shinhan Bank",
+      "group_name": "신한금융그룹",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "신은",
+        "Shinhan Bank",
+        "신한금융"
+      ],
+      "ambiguous_aliases": [
+        "신한"
+      ],
+      "email_domains": [
+        "shinhan.com"
+      ],
+      "shared_group_domains": [
+        "shinhan.com"
+      ]
+    },
+    {
+      "id": "cmp_hana_bank",
+      "canonical_name": "하나은행",
+      "canonical_name_en": "Hana Bank",
+      "group_name": "하나금융그룹",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "KEB하나은행",
+        "외환은행",
+        "Hana Bank",
+        "하나금융"
+      ],
+      "ambiguous_aliases": [
+        "하나"
+      ],
+      "email_domains": [
+        "hanafn.com",
+        "kebhana.com"
+      ],
+      "shared_group_domains": [
+        "hanafn.com"
+      ]
+    },
+    {
+      "id": "cmp_woori_bank",
+      "canonical_name": "우리은행",
+      "canonical_name_en": "Woori Bank",
+      "group_name": "우리금융그룹",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "우은",
+        "Woori Bank",
+        "우리금융"
+      ],
+      "email_domains": [
+        "wooribank.com",
+        "woorifg.com"
+      ]
+    },
+    {
+      "id": "cmp_nh_bank",
+      "canonical_name": "NH농협은행",
+      "canonical_name_en": "NongHyup Bank",
+      "group_name": "농협금융그룹",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "농협은행",
+        "농협",
+        "NH농협",
+        "농협중앙회"
+      ],
+      "email_domains": [
+        "nonghyup.com"
+      ]
+    },
+    {
+      "id": "cmp_ibk",
+      "canonical_name": "IBK기업은행",
+      "canonical_name_en": "Industrial Bank of Korea",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "기업은행",
+        "기은",
+        "IBK"
+      ],
+      "email_domains": [
+        "ibk.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kdb",
+      "canonical_name": "한국산업은행",
+      "canonical_name_en": "Korea Development Bank",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "산업은행",
+        "산은",
+        "KDB",
+        "KDB산업은행"
+      ],
+      "email_domains": [
+        "kdb.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kakaobank",
+      "canonical_name": "카카오뱅크",
+      "canonical_name_en": "KakaoBank",
+      "group_name": "카카오",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "카뱅",
+        "KakaoBank",
+        "카카오뱅크(주)"
+      ],
+      "email_domains": [
+        "kakaobank.com"
+      ]
+    },
+    {
+      "id": "cmp_tossbank",
+      "canonical_name": "토스뱅크",
+      "canonical_name_en": "Toss Bank",
+      "group_name": "토스",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "토뱅",
+        "Toss Bank",
+        "TossBank"
+      ],
+      "email_domains": [
+        "tossbank.com"
+      ]
+    },
+    {
+      "id": "cmp_kbank",
+      "canonical_name": "케이뱅크",
+      "canonical_name_en": "Kbank",
+      "category": "finance_bank",
+      "country_code": "KR",
+      "aliases": [
+        "케뱅",
+        "K뱅크",
+        "Kbank"
+      ],
+      "email_domains": [
+        "kbanknow.com"
+      ]
+    },
+    {
+      "id": "cmp_mirae_asset",
+      "canonical_name": "미래에셋증권",
+      "canonical_name_en": "Mirae Asset Securities",
+      "group_name": "미래에셋그룹",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "미래에셋",
+        "미래에셋대우",
+        "대우증권",
+        "Mirae Asset"
+      ],
+      "email_domains": [
+        "miraeasset.com"
+      ]
+    },
+    {
+      "id": "cmp_korea_investment",
+      "canonical_name": "한국투자증권",
+      "canonical_name_en": "Korea Investment & Securities",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "한투",
+        "한투증권",
+        "한국투자",
+        "KIS"
+      ],
+      "email_domains": [
+        "truefriend.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_securities",
+      "canonical_name": "삼성증권",
+      "canonical_name_en": "Samsung Securities",
+      "group_name": "삼성그룹",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "삼증",
+        "Samsung Securities"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_nh_investment",
+      "canonical_name": "NH투자증권",
+      "canonical_name_en": "NH Investment & Securities",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "NH증권",
+        "농협증권",
+        "우리투자증권(구)"
+      ],
+      "email_domains": [
+        "nhqv.com"
+      ]
+    },
+    {
+      "id": "cmp_kiwoom",
+      "canonical_name": "키움증권",
+      "canonical_name_en": "Kiwoom Securities",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "키움",
+        "Kiwoom"
+      ],
+      "email_domains": [
+        "kiwoom.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_card",
+      "canonical_name": "현대카드",
+      "canonical_name_en": "Hyundai Card",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "현카",
+        "현대캐피탈",
+        "Hyundai Card"
+      ],
+      "email_domains": [
+        "hcs.com",
+        "hyundaicard.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_life",
+      "canonical_name": "삼성생명",
+      "canonical_name_en": "Samsung Life Insurance",
+      "group_name": "삼성그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "삼생",
+        "Samsung Life"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_fire",
+      "canonical_name": "삼성화재",
+      "canonical_name_en": "Samsung Fire & Marine Insurance",
+      "group_name": "삼성그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "삼화",
+        "삼성화재해상보험",
+        "Samsung Fire"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_marine",
+      "canonical_name": "현대해상",
+      "canonical_name_en": "Hyundai Marine & Fire Insurance",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "현해",
+        "현대해상화재보험"
+      ],
+      "email_domains": [
+        "hi.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_db_insurance",
+      "canonical_name": "DB손해보험",
+      "canonical_name_en": "DB Insurance",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "동부화재",
+        "DB손보",
+        "디비손해보험"
+      ],
+      "email_domains": [
+        "dbins.net"
+      ]
+    },
+    {
+      "id": "cmp_google",
+      "canonical_name": "구글",
+      "canonical_name_en": "Google",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Google",
+        "구글코리아",
+        "Google Korea",
+        "유튜브",
+        "YouTube",
+        "구글클라우드",
+        "GCP",
+        "DeepMind",
+        "Alphabet"
+      ],
+      "email_domains": [
+        "google.com",
+        "youtube.com"
+      ]
+    },
+    {
+      "id": "cmp_apple",
+      "canonical_name": "애플",
+      "canonical_name_en": "Apple",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Apple",
+        "애플코리아",
+        "Apple Korea"
+      ],
+      "email_domains": [
+        "apple.com"
+      ]
+    },
+    {
+      "id": "cmp_microsoft",
+      "canonical_name": "마이크로소프트",
+      "canonical_name_en": "Microsoft",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Microsoft",
+        "MS",
+        "한국마이크로소프트",
+        "한국MS",
+        "마소",
+        "MSFT",
+        "GitHub",
+        "LinkedIn"
+      ],
+      "ambiguous_aliases": [
+        "MS"
+      ],
+      "email_domains": [
+        "microsoft.com",
+        "github.com",
+        "linkedin.com"
+      ]
+    },
+    {
+      "id": "cmp_amazon",
+      "canonical_name": "아마존",
+      "canonical_name_en": "Amazon",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Amazon",
+        "AWS",
+        "아마존웹서비스",
+        "AWS코리아",
+        "아마존코리아"
+      ],
+      "email_domains": [
+        "amazon.com",
+        "amazon.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_meta",
+      "canonical_name": "메타",
+      "canonical_name_en": "Meta",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Meta",
+        "페이스북",
+        "Facebook",
+        "인스타그램",
+        "Instagram",
+        "메타코리아",
+        "페북"
+      ],
+      "email_domains": [
+        "meta.com",
+        "fb.com"
+      ]
+    },
+    {
+      "id": "cmp_nvidia",
+      "canonical_name": "엔비디아",
+      "canonical_name_en": "NVIDIA",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "NVIDIA",
+        "엔비디아코리아",
+        "NVDA"
+      ],
+      "email_domains": [
+        "nvidia.com"
+      ]
+    },
+    {
+      "id": "cmp_openai",
+      "canonical_name": "OpenAI",
+      "canonical_name_en": "OpenAI",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "오픈AI",
+        "오픈에이아이"
+      ],
+      "email_domains": [
+        "openai.com"
+      ]
+    },
+    {
+      "id": "cmp_anthropic",
+      "canonical_name": "Anthropic",
+      "canonical_name_en": "Anthropic",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "앤트로픽",
+        "앤스로픽"
+      ],
+      "email_domains": [
+        "anthropic.com"
+      ]
+    },
+    {
+      "id": "cmp_salesforce",
+      "canonical_name": "세일즈포스",
+      "canonical_name_en": "Salesforce",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Salesforce",
+        "세일즈포스코리아",
+        "SFDC",
+        "Slack",
+        "Tableau"
+      ],
+      "email_domains": [
+        "salesforce.com",
+        "slack-corp.com"
+      ]
+    },
+    {
+      "id": "cmp_oracle",
+      "canonical_name": "오라클",
+      "canonical_name_en": "Oracle",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Oracle",
+        "한국오라클"
+      ],
+      "email_domains": [
+        "oracle.com"
+      ]
+    },
+    {
+      "id": "cmp_sap",
+      "canonical_name": "SAP",
+      "canonical_name_en": "SAP",
+      "category": "tech_global",
+      "country_code": "DE",
+      "aliases": [
+        "SAP코리아",
+        "에스에이피"
+      ],
+      "email_domains": [
+        "sap.com"
+      ]
+    },
+    {
+      "id": "cmp_ibm",
+      "canonical_name": "IBM",
+      "canonical_name_en": "IBM",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "한국IBM",
+        "아이비엠",
+        "Red Hat"
+      ],
+      "email_domains": [
+        "ibm.com",
+        "kr.ibm.com"
+      ]
+    },
+    {
+      "id": "cmp_mckinsey",
+      "canonical_name": "맥킨지",
+      "canonical_name_en": "McKinsey & Company",
+      "category": "consulting_accounting",
+      "country_code": "US",
+      "aliases": [
+        "McKinsey",
+        "맥킨지앤컴퍼니",
+        "맥킨지코리아"
+      ],
+      "email_domains": [
+        "mckinsey.com"
+      ]
+    },
+    {
+      "id": "cmp_bcg",
+      "canonical_name": "보스턴컨설팅그룹",
+      "canonical_name_en": "Boston Consulting Group",
+      "category": "consulting_accounting",
+      "country_code": "US",
+      "aliases": [
+        "BCG",
+        "비씨지",
+        "BCG코리아"
+      ],
+      "email_domains": [
+        "bcg.com"
+      ]
+    },
+    {
+      "id": "cmp_bain",
+      "canonical_name": "베인앤컴퍼니",
+      "canonical_name_en": "Bain & Company",
+      "category": "consulting_accounting",
+      "country_code": "US",
+      "aliases": [
+        "베인",
+        "Bain",
+        "Bain & Company"
+      ],
+      "email_domains": [
+        "bain.com"
+      ]
+    },
+    {
+      "id": "cmp_samil_pwc",
+      "canonical_name": "삼일회계법인",
+      "canonical_name_en": "Samil PwC",
+      "category": "consulting_accounting",
+      "country_code": "KR",
+      "aliases": [
+        "삼일PwC",
+        "삼일",
+        "PwC",
+        "프라이스워터하우스쿠퍼스",
+        "PwC컨설팅"
+      ],
+      "email_domains": [
+        "pwc.com",
+        "samil.com"
+      ]
+    },
+    {
+      "id": "cmp_samjong_kpmg",
+      "canonical_name": "삼정회계법인",
+      "canonical_name_en": "Samjong KPMG",
+      "category": "consulting_accounting",
+      "country_code": "KR",
+      "aliases": [
+        "삼정KPMG",
+        "삼정",
+        "KPMG"
+      ],
+      "email_domains": [
+        "kr.kpmg.com",
+        "kpmg.com"
+      ]
+    },
+    {
+      "id": "cmp_deloitte_anjin",
+      "canonical_name": "딜로이트안진회계법인",
+      "canonical_name_en": "Deloitte Anjin",
+      "category": "consulting_accounting",
+      "country_code": "KR",
+      "aliases": [
+        "안진회계법인",
+        "안진",
+        "딜로이트",
+        "Deloitte",
+        "딜로이트컨설팅"
+      ],
+      "email_domains": [
+        "deloitte.com"
+      ]
+    },
+    {
+      "id": "cmp_ey_hanyoung",
+      "canonical_name": "한영회계법인",
+      "canonical_name_en": "EY Hanyoung",
+      "category": "consulting_accounting",
+      "country_code": "KR",
+      "aliases": [
+        "EY한영",
+        "한영",
+        "EY",
+        "언스트앤영"
+      ],
+      "email_domains": [
+        "kr.ey.com",
+        "ey.com"
+      ]
+    },
+    {
+      "id": "cmp_kim_chang",
+      "canonical_name": "김앤장 법률사무소",
+      "canonical_name_en": "Kim & Chang",
+      "category": "law_firm",
+      "country_code": "KR",
+      "aliases": [
+        "김앤장",
+        "김&장",
+        "Kim & Chang",
+        "K&C"
+      ],
+      "email_domains": [
+        "kimchang.com"
+      ]
+    },
+    {
+      "id": "cmp_leeko",
+      "canonical_name": "법무법인 광장",
+      "canonical_name_en": "Lee & Ko",
+      "category": "law_firm",
+      "country_code": "KR",
+      "aliases": [
+        "광장",
+        "Lee & Ko",
+        "리앤코"
+      ],
+      "ambiguous_aliases": [
+        "광장"
+      ],
+      "email_domains": [
+        "leeko.com"
+      ]
+    },
+    {
+      "id": "cmp_bkl",
+      "canonical_name": "법무법인 태평양",
+      "canonical_name_en": "Bae, Kim & Lee",
+      "category": "law_firm",
+      "country_code": "KR",
+      "aliases": [
+        "BKL"
+      ],
+      "ambiguous_aliases": [
+        "태평양"
+      ],
+      "email_domains": [
+        "bkl.co.kr"
+      ],
+      "disambiguation_note": "'태평양'은 법무법인 태평양과 아모레퍼시픽(구 태평양)이 충돌하므로 변호사/이메일 문맥 확인 필요."
+    },
+    {
+      "id": "cmp_shinkim",
+      "canonical_name": "법무법인 세종",
+      "canonical_name_en": "Shin & Kim",
+      "category": "law_firm",
+      "country_code": "KR",
+      "aliases": [
+        "세종",
+        "Shin & Kim"
+      ],
+      "ambiguous_aliases": [
+        "세종"
+      ],
+      "email_domains": [
+        "shinkim.com"
+      ],
+      "disambiguation_note": "'세종'은 세종시/세종대와 혼동 주의. 변호사 직책 또는 이메일 도메인 확인."
+    },
+    {
+      "id": "cmp_yulchon",
+      "canonical_name": "법무법인 율촌",
+      "canonical_name_en": "Yulchon",
+      "category": "law_firm",
+      "country_code": "KR",
+      "aliases": [
+        "율촌",
+        "Yulchon"
+      ],
+      "email_domains": [
+        "yulchon.com"
+      ]
+    },
+    {
+      "id": "cmp_yoon_yang",
+      "canonical_name": "법무법인 화우",
+      "canonical_name_en": "Yoon & Yang",
+      "category": "law_firm",
+      "country_code": "KR",
+      "aliases": [
+        "화우",
+        "Yoon & Yang"
+      ],
+      "email_domains": [
+        "yoonyang.com"
+      ]
+    },
+    {
+      "id": "cmp_hybe",
+      "canonical_name": "하이브",
+      "canonical_name_en": "HYBE",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "HYBE",
+        "빅히트",
+        "빅히트뮤직",
+        "위버스컴퍼니",
+        "어도어"
+      ],
+      "email_domains": [
+        "hybecorp.com"
+      ]
+    },
+    {
+      "id": "cmp_sm_ent",
+      "canonical_name": "SM엔터테인먼트",
+      "canonical_name_en": "SM Entertainment",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "SM엔터",
+        "에스엠",
+        "SM Entertainment"
+      ],
+      "ambiguous_aliases": [
+        "SM"
+      ],
+      "email_domains": [
+        "smtown.com"
+      ]
+    },
+    {
+      "id": "cmp_jyp_ent",
+      "canonical_name": "JYP엔터테인먼트",
+      "canonical_name_en": "JYP Entertainment",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "JYP",
+        "JYP엔터",
+        "제이와이피"
+      ],
+      "email_domains": [
+        "jype.com"
+      ]
+    },
+    {
+      "id": "cmp_kbs",
+      "canonical_name": "KBS",
+      "canonical_name_en": "Korean Broadcasting System",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "한국방송공사",
+        "케이비에스"
+      ],
+      "email_domains": [
+        "kbs.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_mbc",
+      "canonical_name": "MBC",
+      "canonical_name_en": "Munhwa Broadcasting Corporation",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "문화방송",
+        "엠비씨"
+      ],
+      "email_domains": [
+        "mbc.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_sbs",
+      "canonical_name": "SBS",
+      "canonical_name_en": "Seoul Broadcasting System",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "에스비에스"
+      ],
+      "email_domains": [
+        "sbs.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_jtbc",
+      "canonical_name": "JTBC",
+      "canonical_name_en": "JTBC",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "제이티비씨",
+        "중앙그룹"
+      ],
+      "email_domains": [
+        "jtbc.co.kr",
+        "joongang.co.kr"
+      ],
+      "shared_group_domains": [
+        "joongang.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_chosun",
+      "canonical_name": "조선일보",
+      "canonical_name_en": "The Chosun Ilbo",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "조선비즈",
+        "TV조선",
+        "Chosun"
+      ],
+      "email_domains": [
+        "chosun.com"
+      ]
+    },
+    {
+      "id": "cmp_mk",
+      "canonical_name": "매일경제",
+      "canonical_name_en": "Maeil Business Newspaper",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "매경",
+        "매일경제신문",
+        "MBN"
+      ],
+      "email_domains": [
+        "mk.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_hankyung",
+      "canonical_name": "한국경제",
+      "canonical_name_en": "The Korea Economic Daily",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "한경",
+        "한국경제신문",
+        "한경TV"
+      ],
+      "email_domains": [
+        "hankyung.com"
+      ]
+    },
+    {
+      "id": "cmp_kepco",
+      "canonical_name": "한국전력공사",
+      "canonical_name_en": "KEPCO",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "한전",
+        "한국전력",
+        "KEPCO"
+      ],
+      "email_domains": [
+        "kepco.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kogas",
+      "canonical_name": "한국가스공사",
+      "canonical_name_en": "KOGAS",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "가스공사",
+        "한가공",
+        "KOGAS"
+      ],
+      "email_domains": [
+        "kogas.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_lh",
+      "canonical_name": "한국토지주택공사",
+      "canonical_name_en": "Korea Land & Housing Corporation",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "LH",
+        "LH공사",
+        "엘에이치",
+        "토지주택공사"
+      ],
+      "email_domains": [
+        "lh.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_korail",
+      "canonical_name": "한국철도공사",
+      "canonical_name_en": "KORAIL",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "코레일",
+        "KORAIL",
+        "철도공사"
+      ],
+      "email_domains": [
+        "korail.com"
+      ]
+    },
+    {
+      "id": "cmp_incheon_airport",
+      "canonical_name": "인천국제공항공사",
+      "canonical_name_en": "Incheon International Airport Corporation",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "인국공",
+        "인천공항공사",
+        "IIAC"
+      ],
+      "email_domains": [
+        "airport.kr"
+      ]
+    },
+    {
+      "id": "cmp_nps",
+      "canonical_name": "국민연금공단",
+      "canonical_name_en": "National Pension Service",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "국민연금",
+        "국연",
+        "NPS"
+      ],
+      "email_domains": [
+        "nps.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_nhis",
+      "canonical_name": "국민건강보험공단",
+      "canonical_name_en": "National Health Insurance Service",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "건보공단",
+        "건강보험공단",
+        "NHIS"
+      ],
+      "email_domains": [
+        "nhis.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_snuh",
+      "canonical_name": "서울대학교병원",
+      "canonical_name_en": "Seoul National University Hospital",
+      "category": "hospital_medical",
+      "country_code": "KR",
+      "aliases": [
+        "서울대병원",
+        "SNUH",
+        "분당서울대병원"
+      ],
+      "email_domains": [
+        "snuh.org",
+        "snubh.org"
+      ]
+    },
+    {
+      "id": "cmp_amc",
+      "canonical_name": "서울아산병원",
+      "canonical_name_en": "Asan Medical Center",
+      "category": "hospital_medical",
+      "country_code": "KR",
+      "aliases": [
+        "아산병원",
+        "AMC"
+      ],
+      "email_domains": [
+        "amc.seoul.kr"
+      ]
+    },
+    {
+      "id": "cmp_smc",
+      "canonical_name": "삼성서울병원",
+      "canonical_name_en": "Samsung Medical Center",
+      "category": "hospital_medical",
+      "country_code": "KR",
+      "aliases": [
+        "삼성병원",
+        "SMC"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_severance",
+      "canonical_name": "세브란스병원",
+      "canonical_name_en": "Severance Hospital",
+      "category": "hospital_medical",
+      "country_code": "KR",
+      "aliases": [
+        "연세세브란스",
+        "신촌세브란스",
+        "강남세브란스병원",
+        "연세의료원"
+      ],
+      "email_domains": [
+        "yuhs.ac"
+      ]
+    },
+    {
+      "id": "cmp_snu",
+      "canonical_name": "서울대학교",
+      "canonical_name_en": "Seoul National University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "서울대",
+        "SNU"
+      ],
+      "email_domains": [
+        "snu.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_kaist",
+      "canonical_name": "KAIST",
+      "canonical_name_en": "KAIST",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "카이스트",
+        "한국과학기술원"
+      ],
+      "email_domains": [
+        "kaist.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_yonsei",
+      "canonical_name": "연세대학교",
+      "canonical_name_en": "Yonsei University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "연세대",
+        "연대",
+        "Yonsei"
+      ],
+      "ambiguous_aliases": [
+        "연대"
+      ],
+      "email_domains": [
+        "yonsei.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_korea_univ",
+      "canonical_name": "고려대학교",
+      "canonical_name_en": "Korea University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "고려대",
+        "고대",
+        "KU",
+        "Korea University"
+      ],
+      "ambiguous_aliases": [
+        "고대"
+      ],
+      "email_domains": [
+        "korea.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_samsung_electro",
+      "canonical_name": "삼성전기",
+      "canonical_name_en": "Samsung Electro-Mechanics",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "삼전(전기)",
+        "SEMCO",
+        "삼성전기(주)"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_heavy",
+      "canonical_name": "삼성중공업",
+      "canonical_name_en": "Samsung Heavy Industries",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "삼중",
+        "SHI",
+        "삼성중공업(주)"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_samsung_card",
+      "canonical_name": "삼성카드",
+      "canonical_name_en": "Samsung Card",
+      "group_name": "삼성그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "삼카",
+        "Samsung Card"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_cheil_worldwide",
+      "canonical_name": "제일기획",
+      "canonical_name_en": "Cheil Worldwide",
+      "group_name": "삼성그룹",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "제기",
+        "Cheil",
+        "제일기획(주)"
+      ],
+      "email_domains": [
+        "cheil.com",
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_hotel_shilla",
+      "canonical_name": "호텔신라",
+      "canonical_name_en": "Hotel Shilla",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "신라호텔",
+        "신라면세점",
+        "신라스테이",
+        "Hotel Shilla"
+      ],
+      "email_domains": [
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_s1",
+      "canonical_name": "에스원",
+      "canonical_name_en": "S-1",
+      "group_name": "삼성그룹",
+      "category": "conglomerate_general",
+      "country_code": "KR",
+      "aliases": [
+        "세콤",
+        "SECOM",
+        "S1",
+        "에스원(주)"
+      ],
+      "email_domains": [
+        "s1.co.kr",
+        "samsung.com"
+      ],
+      "shared_group_domains": [
+        "samsung.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_glovis",
+      "canonical_name": "현대글로비스",
+      "canonical_name_en": "Hyundai Glovis",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_auto",
+      "country_code": "KR",
+      "aliases": [
+        "글로비스",
+        "현글",
+        "Glovis"
+      ],
+      "email_domains": [
+        "glovis.net"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_steel",
+      "canonical_name": "현대제철",
+      "canonical_name_en": "Hyundai Steel",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "현제",
+        "Hyundai Steel"
+      ],
+      "email_domains": [
+        "hyundai-steel.com"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_rotem",
+      "canonical_name": "현대로템",
+      "canonical_name_en": "Hyundai Rotem",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "로템",
+        "Rotem"
+      ],
+      "email_domains": [
+        "hyundai-rotem.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_eng",
+      "canonical_name": "현대엔지니어링",
+      "canonical_name_en": "Hyundai Engineering",
+      "group_name": "현대자동차그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "현엔",
+        "HEC",
+        "Hyundai Engineering"
+      ],
+      "email_domains": [
+        "hec.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_hyundai_dept",
+      "canonical_name": "현대백화점",
+      "canonical_name_en": "Hyundai Department Store",
+      "group_name": "현대백화점그룹",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "현백",
+        "더현대",
+        "현대아울렛",
+        "현대홈쇼핑"
+      ],
+      "email_domains": [
+        "ehyundai.com"
+      ]
+    },
+    {
+      "id": "cmp_sk_on",
+      "canonical_name": "SK온",
+      "canonical_name_en": "SK On",
+      "group_name": "SK그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "에스케이온",
+        "SK On"
+      ],
+      "email_domains": [
+        "sk.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_sk_ecoplant",
+      "canonical_name": "SK에코플랜트",
+      "canonical_name_en": "SK ecoplant",
+      "group_name": "SK그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "SK건설",
+        "에스케이에코플랜트",
+        "SK ecoplant"
+      ],
+      "email_domains": [
+        "sk.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_sk_square",
+      "canonical_name": "SK스퀘어",
+      "canonical_name_en": "SK Square",
+      "group_name": "SK그룹",
+      "category": "conglomerate_general",
+      "country_code": "KR",
+      "aliases": [
+        "에스케이스퀘어",
+        "SK Square"
+      ],
+      "email_domains": [
+        "sk.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_hnh",
+      "canonical_name": "LG생활건강",
+      "canonical_name_en": "LG H&H",
+      "group_name": "LG그룹",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "엘지생활건강",
+        "엘생",
+        "LG생건",
+        "LG H&H"
+      ],
+      "email_domains": [
+        "lghnh.com"
+      ]
+    },
+    {
+      "id": "cmp_lg_innotek",
+      "canonical_name": "LG이노텍",
+      "canonical_name_en": "LG Innotek",
+      "group_name": "LG그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "엘지이노텍",
+        "이노텍",
+        "LG Innotek"
+      ],
+      "email_domains": [
+        "lginnotek.com"
+      ]
+    },
+    {
+      "id": "cmp_lotte_chemical",
+      "canonical_name": "롯데케미칼",
+      "canonical_name_en": "Lotte Chemical",
+      "group_name": "롯데그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "롯케",
+        "호남석유화학",
+        "Lotte Chemical"
+      ],
+      "email_domains": [
+        "lotte.net"
+      ],
+      "shared_group_domains": [
+        "lotte.net"
+      ]
+    },
+    {
+      "id": "cmp_lotte_wellfood",
+      "canonical_name": "롯데웰푸드",
+      "canonical_name_en": "Lotte Wellfood",
+      "group_name": "롯데그룹",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "롯데제과",
+        "롯데푸드",
+        "Lotte Wellfood"
+      ],
+      "email_domains": [
+        "lotte.net"
+      ],
+      "shared_group_domains": [
+        "lotte.net"
+      ]
+    },
+    {
+      "id": "cmp_lotte_chilsung",
+      "canonical_name": "롯데칠성음료",
+      "canonical_name_en": "Lotte Chilsung Beverage",
+      "group_name": "롯데그룹",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "롯데칠성",
+        "롯데주류"
+      ],
+      "email_domains": [
+        "lotte.net"
+      ],
+      "shared_group_domains": [
+        "lotte.net"
+      ]
+    },
+    {
+      "id": "cmp_lotte_innovate",
+      "canonical_name": "롯데이노베이트",
+      "canonical_name_en": "Lotte Innovate",
+      "group_name": "롯데그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "롯데정보통신",
+        "롯정통",
+        "Lotte Innovate"
+      ],
+      "email_domains": [
+        "lotte.net"
+      ],
+      "shared_group_domains": [
+        "lotte.net"
+      ]
+    },
+    {
+      "id": "cmp_cj_logistics",
+      "canonical_name": "CJ대한통운",
+      "canonical_name_en": "CJ Logistics",
+      "group_name": "CJ그룹",
+      "category": "conglomerate_general",
+      "country_code": "KR",
+      "aliases": [
+        "대한통운",
+        "씨제이대한통운",
+        "CJ Logistics"
+      ],
+      "email_domains": [
+        "cj.net"
+      ],
+      "shared_group_domains": [
+        "cj.net"
+      ]
+    },
+    {
+      "id": "cmp_hanwha_solutions",
+      "canonical_name": "한화솔루션",
+      "canonical_name_en": "Hanwha Solutions",
+      "group_name": "한화그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "한화큐셀",
+        "한화케미칼",
+        "Hanwha Solutions"
+      ],
+      "email_domains": [
+        "hanwha.com"
+      ],
+      "shared_group_domains": [
+        "hanwha.com"
+      ]
+    },
+    {
+      "id": "cmp_hanwha_ocean",
+      "canonical_name": "한화오션",
+      "canonical_name_en": "Hanwha Ocean",
+      "group_name": "한화그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "대우조선해양",
+        "대조양",
+        "DSME",
+        "Hanwha Ocean"
+      ],
+      "email_domains": [
+        "hanwhaocean.com",
+        "hanwha.com"
+      ],
+      "shared_group_domains": [
+        "hanwha.com"
+      ]
+    },
+    {
+      "id": "cmp_hanwha_life",
+      "canonical_name": "한화생명",
+      "canonical_name_en": "Hanwha Life",
+      "group_name": "한화그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "대한생명",
+        "한생",
+        "Hanwha Life"
+      ],
+      "email_domains": [
+        "hanwha.com"
+      ],
+      "shared_group_domains": [
+        "hanwha.com"
+      ]
+    },
+    {
+      "id": "cmp_posco_futurem",
+      "canonical_name": "포스코퓨처엠",
+      "canonical_name_en": "POSCO Future M",
+      "group_name": "포스코그룹",
+      "category": "conglomerate_chemical_energy",
+      "country_code": "KR",
+      "aliases": [
+        "포스코케미칼",
+        "퓨처엠",
+        "POSCO Future M"
+      ],
+      "email_domains": [
+        "poscofuturem.com"
+      ]
+    },
+    {
+      "id": "cmp_posco_intl",
+      "canonical_name": "포스코인터내셔널",
+      "canonical_name_en": "POSCO International",
+      "group_name": "포스코그룹",
+      "category": "conglomerate_general",
+      "country_code": "KR",
+      "aliases": [
+        "포스코인터",
+        "포스코대우",
+        "대우인터내셔널"
+      ],
+      "email_domains": [
+        "poscointl.com"
+      ]
+    },
+    {
+      "id": "cmp_hyosung_heavy",
+      "canonical_name": "효성중공업",
+      "canonical_name_en": "Hyosung Heavy Industries",
+      "group_name": "효성그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "효중",
+        "효성티앤씨",
+        "Hyosung"
+      ],
+      "ambiguous_aliases": [
+        "효성"
+      ],
+      "email_domains": [
+        "hyosung.com"
+      ]
+    },
+    {
+      "id": "cmp_ls_electric",
+      "canonical_name": "LS일렉트릭",
+      "canonical_name_en": "LS ELECTRIC",
+      "group_name": "LS그룹",
+      "category": "conglomerate_electronics",
+      "country_code": "KR",
+      "aliases": [
+        "LS산전",
+        "엘에스일렉트릭",
+        "LS ELECTRIC",
+        "LS전선"
+      ],
+      "email_domains": [
+        "ls-electric.com",
+        "lscns.com"
+      ]
+    },
+    {
+      "id": "cmp_doosan_robotics",
+      "canonical_name": "두산로보틱스",
+      "canonical_name_en": "Doosan Robotics",
+      "group_name": "두산그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "두로",
+        "Doosan Robotics",
+        "두산밥캣"
+      ],
+      "email_domains": [
+        "doosan.com"
+      ],
+      "shared_group_domains": [
+        "doosan.com"
+      ]
+    },
+    {
+      "id": "cmp_daewoo_enc",
+      "canonical_name": "대우건설",
+      "canonical_name_en": "Daewoo E&C",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "대건",
+        "푸르지오",
+        "Daewoo E&C"
+      ],
+      "email_domains": [
+        "daewooenc.com"
+      ]
+    },
+    {
+      "id": "cmp_gs_enc",
+      "canonical_name": "GS건설",
+      "canonical_name_en": "GS E&C",
+      "group_name": "GS그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "지에스건설",
+        "자이",
+        "GS E&C"
+      ],
+      "email_domains": [
+        "gsenc.com"
+      ]
+    },
+    {
+      "id": "cmp_dl_enc",
+      "canonical_name": "DL이앤씨",
+      "canonical_name_en": "DL E&C",
+      "group_name": "DL그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "대림산업",
+        "대림건설",
+        "DL E&C",
+        "e편한세상"
+      ],
+      "email_domains": [
+        "dlenc.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_posco_enc",
+      "canonical_name": "포스코이앤씨",
+      "canonical_name_en": "POSCO E&C",
+      "group_name": "포스코그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "포스코건설",
+        "포건",
+        "더샵",
+        "POSCO E&C"
+      ],
+      "email_domains": [
+        "poscoenc.com"
+      ]
+    },
+    {
+      "id": "cmp_lotte_enc",
+      "canonical_name": "롯데건설",
+      "canonical_name_en": "Lotte E&C",
+      "group_name": "롯데그룹",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "롯건",
+        "롯데캐슬",
+        "Lotte E&C"
+      ],
+      "email_domains": [
+        "lottecon.co.kr",
+        "lotte.net"
+      ],
+      "shared_group_domains": [
+        "lotte.net"
+      ]
+    },
+    {
+      "id": "cmp_hdc_hyundai",
+      "canonical_name": "HDC현대산업개발",
+      "canonical_name_en": "HDC Hyundai Development Company",
+      "category": "conglomerate_heavy_construction",
+      "country_code": "KR",
+      "aliases": [
+        "현대산업개발",
+        "현산",
+        "아이파크",
+        "HDC"
+      ],
+      "email_domains": [
+        "hdc-dvp.com"
+      ]
+    },
+    {
+      "id": "cmp_rsquare",
+      "canonical_name": "알스퀘어",
+      "canonical_name_en": "RSQUARE",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "RSQUARE",
+        "알스퀘어(주)"
+      ],
+      "email_domains": [
+        "rsquare.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_altos_ventures",
+      "canonical_name": "알토스벤처스",
+      "canonical_name_en": "Altos Ventures",
+      "category": "finance_vc_pe",
+      "country_code": "US",
+      "aliases": [
+        "알토스",
+        "Altos",
+        "Altos Ventures"
+      ],
+      "email_domains": [
+        "altos.vc"
+      ]
+    },
+    {
+      "id": "cmp_sbva",
+      "canonical_name": "SBVA",
+      "canonical_name_en": "SBVA",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "소프트뱅크벤처스",
+        "소뱅벤처스",
+        "소뱅",
+        "SoftBank Ventures Asia"
+      ],
+      "email_domains": [
+        "sbva.com",
+        "softbank.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kakao_ventures",
+      "canonical_name": "카카오벤처스",
+      "canonical_name_en": "Kakao Ventures",
+      "group_name": "카카오",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "카벤",
+        "케이큐브벤처스",
+        "Kakao Ventures"
+      ],
+      "email_domains": [
+        "kakao.vc"
+      ]
+    },
+    {
+      "id": "cmp_koreainvest_partners",
+      "canonical_name": "한국투자파트너스",
+      "canonical_name_en": "Korea Investment Partners",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "한투파",
+        "KIP",
+        "Korea Investment Partners"
+      ],
+      "email_domains": [
+        "koreainvestment.com"
+      ]
+    },
+    {
+      "id": "cmp_imm_investment",
+      "canonical_name": "IMM인베스트먼트",
+      "canonical_name_en": "IMM Investment",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "IMM",
+        "IMM PE",
+        "아이엠엠인베스트먼트"
+      ],
+      "email_domains": [
+        "imm.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_mbk_partners",
+      "canonical_name": "MBK파트너스",
+      "canonical_name_en": "MBK Partners",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "MBK",
+        "엠비케이파트너스",
+        "MBK Partners"
+      ],
+      "email_domains": [
+        "mbkpartnerslp.com"
+      ]
+    },
+    {
+      "id": "cmp_stonebridge",
+      "canonical_name": "스톤브릿지벤처스",
+      "canonical_name_en": "Stonebridge Ventures",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "스톤브릿지",
+        "스톤브릿지캐피탈",
+        "Stonebridge"
+      ],
+      "email_domains": [
+        "stonebridge.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_atinum",
+      "canonical_name": "에이티넘인베스트먼트",
+      "canonical_name_en": "Atinum Investment",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "에이티넘",
+        "Atinum"
+      ],
+      "email_domains": [
+        "atinum.com"
+      ]
+    },
+    {
+      "id": "cmp_primer",
+      "canonical_name": "프라이머",
+      "canonical_name_en": "Primer",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "프라이머사제",
+        "Primer",
+        "Primer Sazze"
+      ],
+      "email_domains": [
+        "primer.kr"
+      ]
+    },
+    {
+      "id": "cmp_mashup_ventures",
+      "canonical_name": "매쉬업벤처스",
+      "canonical_name_en": "Mashup Ventures",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "매쉬업엔젤스",
+        "매쉬업",
+        "Mashup Ventures"
+      ],
+      "email_domains": [
+        "mashupventures.co"
+      ]
+    },
+    {
+      "id": "cmp_bonangels",
+      "canonical_name": "본엔젤스벤처파트너스",
+      "canonical_name_en": "BonAngels Venture Partners",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "본엔젤스",
+        "BonAngels"
+      ],
+      "email_domains": [
+        "bonangels.net"
+      ]
+    },
+    {
+      "id": "cmp_futureplay",
+      "canonical_name": "퓨처플레이",
+      "canonical_name_en": "FuturePlay",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "FuturePlay",
+        "퓨플"
+      ],
+      "email_domains": [
+        "futureplay.co"
+      ]
+    },
+    {
+      "id": "cmp_sparklabs",
+      "canonical_name": "스파크랩",
+      "canonical_name_en": "SparkLabs",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "SparkLabs",
+        "스파크랩스"
+      ],
+      "email_domains": [
+        "sparklabs.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_base_ventures",
+      "canonical_name": "베이스벤처스",
+      "canonical_name_en": "Base Ventures",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "베이스인베스트먼트",
+        "베이스",
+        "Base Ventures"
+      ],
+      "email_domains": [
+        "baseinv.com"
+      ]
+    },
+    {
+      "id": "cmp_fast_ventures",
+      "canonical_name": "패스트벤처스",
+      "canonical_name_en": "Fast Ventures",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "패벤",
+        "Fast Ventures"
+      ],
+      "email_domains": [
+        "fastventures.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_lb_investment",
+      "canonical_name": "LB인베스트먼트",
+      "canonical_name_en": "LB Investment",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "엘비인베스트먼트",
+        "LB인베",
+        "LB Investment"
+      ],
+      "email_domains": [
+        "lbinvestment.com"
+      ]
+    },
+    {
+      "id": "cmp_dsc_investment",
+      "canonical_name": "DSC인베스트먼트",
+      "canonical_name_en": "DSC Investment",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "DSC",
+        "디에스씨인베스트먼트"
+      ],
+      "email_domains": [
+        "dscinvestment.com"
+      ]
+    },
+    {
+      "id": "cmp_companyk",
+      "canonical_name": "컴퍼니케이파트너스",
+      "canonical_name_en": "Company K Partners",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "컴퍼니케이",
+        "Company K"
+      ],
+      "email_domains": [
+        "companyk.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kb_investment",
+      "canonical_name": "KB인베스트먼트",
+      "canonical_name_en": "KB Investment",
+      "group_name": "KB금융그룹",
+      "category": "finance_vc_pe",
+      "country_code": "KR",
+      "aliases": [
+        "KB인베",
+        "케이비인베스트먼트"
+      ],
+      "email_domains": [
+        "kbic.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_celltrion",
+      "canonical_name": "셀트리온",
+      "canonical_name_en": "Celltrion",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "셀트",
+        "셀트리온헬스케어",
+        "셀트리온제약",
+        "Celltrion"
+      ],
+      "email_domains": [
+        "celltrion.com"
+      ]
+    },
+    {
+      "id": "cmp_yuhan",
+      "canonical_name": "유한양행",
+      "canonical_name_en": "Yuhan Corporation",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "유한",
+        "Yuhan"
+      ],
+      "email_domains": [
+        "yuhan.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_hanmi_pharm",
+      "canonical_name": "한미약품",
+      "canonical_name_en": "Hanmi Pharmaceutical",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "한미사이언스",
+        "Hanmi Pharm"
+      ],
+      "email_domains": [
+        "hanmi.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_gc_biopharma",
+      "canonical_name": "GC녹십자",
+      "canonical_name_en": "GC Biopharma",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "녹십자",
+        "지씨녹십자",
+        "GC Biopharma"
+      ],
+      "email_domains": [
+        "gccorp.com"
+      ]
+    },
+    {
+      "id": "cmp_ckd_pharm",
+      "canonical_name": "종근당",
+      "canonical_name_en": "Chong Kun Dang",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "종근당바이오",
+        "CKD"
+      ],
+      "email_domains": [
+        "ckdpharm.com"
+      ]
+    },
+    {
+      "id": "cmp_daewoong",
+      "canonical_name": "대웅제약",
+      "canonical_name_en": "Daewoong Pharmaceutical",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "대웅",
+        "Daewoong"
+      ],
+      "email_domains": [
+        "daewoong.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_sk_biopharm",
+      "canonical_name": "SK바이오팜",
+      "canonical_name_en": "SK Biopharmaceuticals",
+      "group_name": "SK그룹",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "에스케이바이오팜",
+        "SK바이오사이언스",
+        "SK바사"
+      ],
+      "email_domains": [
+        "sk.com"
+      ],
+      "shared_group_domains": [
+        "sk.com"
+      ]
+    },
+    {
+      "id": "cmp_donga_st",
+      "canonical_name": "동아제약",
+      "canonical_name_en": "Dong-A Pharmaceutical",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "동아ST",
+        "동아에스티",
+        "동아쏘시오홀딩스"
+      ],
+      "email_domains": [
+        "donga.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_boryung",
+      "canonical_name": "보령",
+      "canonical_name_en": "Boryung",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "보령제약",
+        "Boryung"
+      ],
+      "email_domains": [
+        "boryung.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_jw_pharm",
+      "canonical_name": "JW중외제약",
+      "canonical_name_en": "JW Pharmaceutical",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "중외제약",
+        "JW홀딩스"
+      ],
+      "email_domains": [
+        "jw-pharma.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_alteogen",
+      "canonical_name": "알테오젠",
+      "canonical_name_en": "Alteogen",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "Alteogen"
+      ],
+      "email_domains": [
+        "alteogen.com"
+      ]
+    },
+    {
+      "id": "cmp_lunit",
+      "canonical_name": "루닛",
+      "canonical_name_en": "Lunit",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "Lunit",
+        "루닛(주)"
+      ],
+      "email_domains": [
+        "lunit.io"
+      ]
+    },
+    {
+      "id": "cmp_vuno",
+      "canonical_name": "뷰노",
+      "canonical_name_en": "VUNO",
+      "category": "pharma_bio_health",
+      "country_code": "KR",
+      "aliases": [
+        "VUNO"
+      ],
+      "email_domains": [
+        "vuno.co"
+      ]
+    },
+    {
+      "id": "cmp_channel_corp",
+      "canonical_name": "채널코퍼레이션",
+      "canonical_name_en": "Channel Corporation",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "채널톡",
+        "Channel Talk",
+        "Channel.io"
+      ],
+      "email_domains": [
+        "channel.io"
+      ]
+    },
+    {
+      "id": "cmp_banksalad",
+      "canonical_name": "뱅크샐러드",
+      "canonical_name_en": "Banksalad",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "뱅샐",
+        "레이니스트",
+        "Banksalad"
+      ],
+      "email_domains": [
+        "banksalad.com"
+      ]
+    },
+    {
+      "id": "cmp_drama_remember",
+      "canonical_name": "리멤버앤컴퍼니",
+      "canonical_name_en": "Remember & Company",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "리멤버",
+        "드라마앤컴퍼니",
+        "Remember"
+      ],
+      "email_domains": [
+        "dramancompany.com",
+        "rememberapp.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_wantedlab",
+      "canonical_name": "원티드랩",
+      "canonical_name_en": "Wantedlab",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "원티드",
+        "Wanted"
+      ],
+      "email_domains": [
+        "wantedlab.com"
+      ]
+    },
+    {
+      "id": "cmp_saramin",
+      "canonical_name": "사람인",
+      "canonical_name_en": "Saramin",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "사람인HR",
+        "Saramin"
+      ],
+      "email_domains": [
+        "saramin.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_jobkorea",
+      "canonical_name": "잡코리아",
+      "canonical_name_en": "JobKorea",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "알바몬",
+        "JobKorea"
+      ],
+      "email_domains": [
+        "jobkorea.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_wrtn",
+      "canonical_name": "뤼튼테크놀로지스",
+      "canonical_name_en": "Wrtn Technologies",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "뤼튼",
+        "Wrtn"
+      ],
+      "email_domains": [
+        "wrtn.io"
+      ]
+    },
+    {
+      "id": "cmp_twelvelabs",
+      "canonical_name": "트웰브랩스",
+      "canonical_name_en": "Twelve Labs",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Twelve Labs",
+        "12Labs"
+      ],
+      "email_domains": [
+        "twelvelabs.io"
+      ]
+    },
+    {
+      "id": "cmp_furiosa",
+      "canonical_name": "퓨리오사AI",
+      "canonical_name_en": "FuriosaAI",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "퓨리오사",
+        "FuriosaAI"
+      ],
+      "email_domains": [
+        "furiosa.ai"
+      ]
+    },
+    {
+      "id": "cmp_moloco",
+      "canonical_name": "몰로코",
+      "canonical_name_en": "Moloco",
+      "category": "tech_b2b_saas",
+      "country_code": "US",
+      "aliases": [
+        "Moloco",
+        "몰로코코리아"
+      ],
+      "email_domains": [
+        "moloco.com"
+      ]
+    },
+    {
+      "id": "cmp_flex",
+      "canonical_name": "플렉스팀",
+      "canonical_name_en": "flex",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "플렉스",
+        "flex"
+      ],
+      "email_domains": [
+        "flex.team"
+      ]
+    },
+    {
+      "id": "cmp_jobis",
+      "canonical_name": "자비스앤빌런즈",
+      "canonical_name_en": "Jobis & Villains",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "삼쩜삼",
+        "자비스",
+        "3o3"
+      ],
+      "email_domains": [
+        "jobis.co"
+      ]
+    },
+    {
+      "id": "cmp_finda",
+      "canonical_name": "핀다",
+      "canonical_name_en": "Finda",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Finda"
+      ],
+      "email_domains": [
+        "finda.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_wadiz",
+      "canonical_name": "와디즈",
+      "canonical_name_en": "Wadiz",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Wadiz"
+      ],
+      "email_domains": [
+        "wadiz.kr"
+      ]
+    },
+    {
+      "id": "cmp_ably",
+      "canonical_name": "에이블리코퍼레이션",
+      "canonical_name_en": "ABLY Corporation",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "에이블리",
+        "ABLY"
+      ],
+      "email_domains": [
+        "a-bly.com"
+      ]
+    },
+    {
+      "id": "cmp_kakaostyle",
+      "canonical_name": "카카오스타일",
+      "canonical_name_en": "Kakao Style",
+      "group_name": "카카오",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "지그재그",
+        "크로키닷컴",
+        "Zigzag"
+      ],
+      "email_domains": [
+        "kakaostyle.com"
+      ]
+    },
+    {
+      "id": "cmp_bunjang",
+      "canonical_name": "번개장터",
+      "canonical_name_en": "Bunjang",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "번장",
+        "Bunjang"
+      ],
+      "email_domains": [
+        "bunjang.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_myrealtrip",
+      "canonical_name": "마이리얼트립",
+      "canonical_name_en": "MyRealTrip",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "마리트",
+        "MRT",
+        "MyRealTrip"
+      ],
+      "email_domains": [
+        "myrealtrip.com"
+      ]
+    },
+    {
+      "id": "cmp_gccompany",
+      "canonical_name": "여기어때컴퍼니",
+      "canonical_name_en": "GoodChoice Company",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "여기어때",
+        "위드이노베이션"
+      ],
+      "email_domains": [
+        "gccompany.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kmong",
+      "canonical_name": "크몽",
+      "canonical_name_en": "Kmong",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Kmong"
+      ],
+      "email_domains": [
+        "kmong.com"
+      ]
+    },
+    {
+      "id": "cmp_soomgo",
+      "canonical_name": "브레이브모바일",
+      "canonical_name_en": "Brave Mobile",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "숨고",
+        "Soomgo"
+      ],
+      "email_domains": [
+        "soomgo.com"
+      ]
+    },
+    {
+      "id": "cmp_class101",
+      "canonical_name": "클래스101",
+      "canonical_name_en": "Class101",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "클원",
+        "Class101"
+      ],
+      "email_domains": [
+        "101.inc"
+      ]
+    },
+    {
+      "id": "cmp_day1company",
+      "canonical_name": "데이원컴퍼니",
+      "canonical_name_en": "Day1Company",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "패스트캠퍼스",
+        "패캠",
+        "콜로소",
+        "FastCampus"
+      ],
+      "email_domains": [
+        "day1company.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_teamsparta",
+      "canonical_name": "팀스파르타",
+      "canonical_name_en": "TeamSparta",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "스파르타코딩클럽",
+        "항해99",
+        "TeamSparta"
+      ],
+      "email_domains": [
+        "teamsparta.co"
+      ]
+    },
+    {
+      "id": "cmp_elice",
+      "canonical_name": "엘리스그룹",
+      "canonical_name_en": "Elice",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "엘리스",
+        "Elice"
+      ],
+      "email_domains": [
+        "elice.io"
+      ]
+    },
+    {
+      "id": "cmp_millie",
+      "canonical_name": "밀리의서재",
+      "canonical_name_en": "Millie",
+      "group_name": "KT그룹",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "밀리",
+        "Millie"
+      ],
+      "email_domains": [
+        "millie.town"
+      ]
+    },
+    {
+      "id": "cmp_watcha",
+      "canonical_name": "왓챠",
+      "canonical_name_en": "Watcha",
+      "category": "tech_startup",
+      "country_code": "KR",
+      "aliases": [
+        "Watcha",
+        "왓챠피디아"
+      ],
+      "email_domains": [
+        "watcha.com"
+      ]
+    },
+    {
+      "id": "cmp_tving",
+      "canonical_name": "티빙",
+      "canonical_name_en": "TVING",
+      "group_name": "CJ그룹",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "TVING"
+      ],
+      "email_domains": [
+        "tving.com"
+      ]
+    },
+    {
+      "id": "cmp_megazone",
+      "canonical_name": "메가존클라우드",
+      "canonical_name_en": "MegazoneCloud",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "메가존",
+        "MZC",
+        "Megazone"
+      ],
+      "email_domains": [
+        "megazone.com"
+      ]
+    },
+    {
+      "id": "cmp_bespin",
+      "canonical_name": "베스핀글로벌",
+      "canonical_name_en": "Bespin Global",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "베스핀",
+        "Bespin"
+      ],
+      "email_domains": [
+        "bespinglobal.com"
+      ]
+    },
+    {
+      "id": "cmp_nhn",
+      "canonical_name": "NHN",
+      "canonical_name_en": "NHN",
+      "category": "tech_platform",
+      "country_code": "KR",
+      "aliases": [
+        "엔에이치엔",
+        "NHN클라우드",
+        "NHN페이코",
+        "페이코"
+      ],
+      "email_domains": [
+        "nhn.com",
+        "nhncloud.com"
+      ]
+    },
+    {
+      "id": "cmp_ahnlab",
+      "canonical_name": "안랩",
+      "canonical_name_en": "AhnLab",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "안철수연구소",
+        "AhnLab"
+      ],
+      "email_domains": [
+        "ahnlab.com"
+      ]
+    },
+    {
+      "id": "cmp_douzone",
+      "canonical_name": "더존비즈온",
+      "canonical_name_en": "Douzone Bizon",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "더존",
+        "Douzone"
+      ],
+      "email_domains": [
+        "douzone.com"
+      ]
+    },
+    {
+      "id": "cmp_hancom",
+      "canonical_name": "한글과컴퓨터",
+      "canonical_name_en": "Hancom",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "한컴",
+        "Hancom"
+      ],
+      "email_domains": [
+        "hancom.com"
+      ]
+    },
+    {
+      "id": "cmp_cafe24",
+      "canonical_name": "카페24",
+      "canonical_name_en": "Cafe24",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "Cafe24",
+        "카페24(주)"
+      ],
+      "email_domains": [
+        "cafe24corp.com"
+      ]
+    },
+    {
+      "id": "cmp_gabia",
+      "canonical_name": "가비아",
+      "canonical_name_en": "Gabia",
+      "category": "tech_b2b_saas",
+      "country_code": "KR",
+      "aliases": [
+        "Gabia"
+      ],
+      "email_domains": [
+        "gabia.com"
+      ]
+    },
+    {
+      "id": "cmp_nongshim",
+      "canonical_name": "농심",
+      "canonical_name_en": "Nongshim",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "Nongshim",
+        "(주)농심"
+      ],
+      "email_domains": [
+        "nongshim.com"
+      ]
+    },
+    {
+      "id": "cmp_ottogi",
+      "canonical_name": "오뚜기",
+      "canonical_name_en": "Ottogi",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "Ottogi",
+        "(주)오뚜기"
+      ],
+      "email_domains": [
+        "ottogi.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_samyang_foods",
+      "canonical_name": "삼양식품",
+      "canonical_name_en": "Samyang Foods",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "삼양라운드스퀘어",
+        "Samyang Foods"
+      ],
+      "email_domains": [
+        "samyangfoods.com"
+      ]
+    },
+    {
+      "id": "cmp_orion",
+      "canonical_name": "오리온",
+      "canonical_name_en": "Orion",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "Orion",
+        "오리온(주)"
+      ],
+      "email_domains": [
+        "orionworld.com"
+      ]
+    },
+    {
+      "id": "cmp_hitejinro",
+      "canonical_name": "하이트진로",
+      "canonical_name_en": "HiteJinro",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "하이트",
+        "진로",
+        "HiteJinro"
+      ],
+      "email_domains": [
+        "hitejinro.com"
+      ]
+    },
+    {
+      "id": "cmp_ob_beer",
+      "canonical_name": "오비맥주",
+      "canonical_name_en": "Oriental Brewery",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "OB맥주",
+        "OB",
+        "AB InBev Korea"
+      ],
+      "email_domains": [
+        "ob.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_dongwon_fnb",
+      "canonical_name": "동원F&B",
+      "canonical_name_en": "Dongwon F&B",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "동원에프앤비",
+        "동원산업",
+        "동원그룹"
+      ],
+      "email_domains": [
+        "dongwon.com"
+      ]
+    },
+    {
+      "id": "cmp_daesang",
+      "canonical_name": "대상",
+      "canonical_name_en": "Daesang",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "대상(주)",
+        "청정원",
+        "미원",
+        "Daesang"
+      ],
+      "email_domains": [
+        "daesang.com"
+      ]
+    },
+    {
+      "id": "cmp_pulmuone",
+      "canonical_name": "풀무원",
+      "canonical_name_en": "Pulmuone",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "Pulmuone",
+        "풀무원식품"
+      ],
+      "email_domains": [
+        "pulmuone.com"
+      ]
+    },
+    {
+      "id": "cmp_spc",
+      "canonical_name": "SPC그룹",
+      "canonical_name_en": "SPC Group",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "SPC",
+        "파리크라상",
+        "파리바게뜨",
+        "비알코리아",
+        "SPC삼립"
+      ],
+      "email_domains": [
+        "spc.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_bgf_retail",
+      "canonical_name": "BGF리테일",
+      "canonical_name_en": "BGF Retail",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "CU",
+        "씨유",
+        "비지에프리테일"
+      ],
+      "email_domains": [
+        "bgf.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_daiso",
+      "canonical_name": "아성다이소",
+      "canonical_name_en": "Asung Daiso",
+      "category": "conglomerate_retail_food",
+      "country_code": "KR",
+      "aliases": [
+        "다이소",
+        "Daiso"
+      ],
+      "email_domains": [
+        "daiso.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_coway",
+      "canonical_name": "코웨이",
+      "canonical_name_en": "Coway",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "웅진코웨이",
+        "Coway"
+      ],
+      "email_domains": [
+        "coway.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_hanssem",
+      "canonical_name": "한샘",
+      "canonical_name_en": "Hanssem",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "Hanssem",
+        "(주)한샘"
+      ],
+      "email_domains": [
+        "hanssem.com"
+      ]
+    },
+    {
+      "id": "cmp_apr",
+      "canonical_name": "에이피알",
+      "canonical_name_en": "APR",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "APR",
+        "메디큐브",
+        "널디"
+      ],
+      "email_domains": [
+        "apr-in.com"
+      ]
+    },
+    {
+      "id": "cmp_starbucks_kr",
+      "canonical_name": "SCK컴퍼니",
+      "canonical_name_en": "SCK Company",
+      "group_name": "신세계그룹",
+      "category": "consumer_fnb_fashion",
+      "country_code": "KR",
+      "aliases": [
+        "스타벅스코리아",
+        "스벅코리아",
+        "Starbucks Korea"
+      ],
+      "email_domains": [
+        "starbucks.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_shinhan_card",
+      "canonical_name": "신한카드",
+      "canonical_name_en": "Shinhan Card",
+      "group_name": "신한금융그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "신카",
+        "Shinhan Card"
+      ],
+      "email_domains": [
+        "shinhan.com"
+      ],
+      "shared_group_domains": [
+        "shinhan.com"
+      ]
+    },
+    {
+      "id": "cmp_kb_card",
+      "canonical_name": "KB국민카드",
+      "canonical_name_en": "KB Kookmin Card",
+      "group_name": "KB금융그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "국민카드",
+        "KB카드"
+      ],
+      "email_domains": [
+        "kbfg.com"
+      ],
+      "shared_group_domains": [
+        "kbfg.com"
+      ]
+    },
+    {
+      "id": "cmp_bc_card",
+      "canonical_name": "비씨카드",
+      "canonical_name_en": "BC Card",
+      "group_name": "KT그룹",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "BC카드",
+        "BC Card"
+      ],
+      "email_domains": [
+        "bccard.com"
+      ]
+    },
+    {
+      "id": "cmp_kyobo_life",
+      "canonical_name": "교보생명",
+      "canonical_name_en": "Kyobo Life",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "교보",
+        "교보문고",
+        "Kyobo"
+      ],
+      "email_domains": [
+        "kyobo.com"
+      ]
+    },
+    {
+      "id": "cmp_meritz_fire",
+      "canonical_name": "메리츠화재",
+      "canonical_name_en": "Meritz Fire & Marine",
+      "category": "finance_card_insurance",
+      "country_code": "KR",
+      "aliases": [
+        "메리츠금융",
+        "메리츠증권",
+        "Meritz"
+      ],
+      "email_domains": [
+        "meritzfire.com",
+        "meritz.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kb_securities",
+      "canonical_name": "KB증권",
+      "canonical_name_en": "KB Securities",
+      "group_name": "KB금융그룹",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "케이비증권",
+        "현대증권(구)",
+        "KB Securities"
+      ],
+      "email_domains": [
+        "kbfg.com"
+      ],
+      "shared_group_domains": [
+        "kbfg.com"
+      ]
+    },
+    {
+      "id": "cmp_shinhan_sec",
+      "canonical_name": "신한투자증권",
+      "canonical_name_en": "Shinhan Securities",
+      "group_name": "신한금융그룹",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "신한금융투자",
+        "신금투",
+        "신한증권"
+      ],
+      "email_domains": [
+        "shinhan.com"
+      ],
+      "shared_group_domains": [
+        "shinhan.com"
+      ]
+    },
+    {
+      "id": "cmp_hana_sec",
+      "canonical_name": "하나증권",
+      "canonical_name_en": "Hana Securities",
+      "group_name": "하나금융그룹",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "하나금융투자",
+        "하금투"
+      ],
+      "email_domains": [
+        "hanafn.com"
+      ],
+      "shared_group_domains": [
+        "hanafn.com"
+      ]
+    },
+    {
+      "id": "cmp_daishin",
+      "canonical_name": "대신증권",
+      "canonical_name_en": "Daishin Securities",
+      "category": "finance_securities",
+      "country_code": "KR",
+      "aliases": [
+        "대신",
+        "Daishin"
+      ],
+      "email_domains": [
+        "daishin.com"
+      ]
+    },
+    {
+      "id": "cmp_bok",
+      "canonical_name": "한국은행",
+      "canonical_name_en": "Bank of Korea",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "한은",
+        "BOK",
+        "Bank of Korea"
+      ],
+      "email_domains": [
+        "bok.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_fss",
+      "canonical_name": "금융감독원",
+      "canonical_name_en": "Financial Supervisory Service",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "금감원",
+        "FSS"
+      ],
+      "email_domains": [
+        "fss.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_krx",
+      "canonical_name": "한국거래소",
+      "canonical_name_en": "Korea Exchange",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "거래소",
+        "KRX"
+      ],
+      "email_domains": [
+        "krx.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kodit",
+      "canonical_name": "신용보증기금",
+      "canonical_name_en": "Korea Credit Guarantee Fund",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "신보",
+        "KODIT"
+      ],
+      "email_domains": [
+        "kodit.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_kibo",
+      "canonical_name": "기술보증기금",
+      "canonical_name_en": "Korea Technology Finance Corporation",
+      "category": "public_enterprise",
+      "country_code": "KR",
+      "aliases": [
+        "기보",
+        "KIBO",
+        "KOTEC"
+      ],
+      "email_domains": [
+        "kibo.or.kr"
+      ]
+    },
+    {
+      "id": "cmp_tesla",
+      "canonical_name": "테슬라",
+      "canonical_name_en": "Tesla",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Tesla",
+        "테슬라코리아"
+      ],
+      "email_domains": [
+        "tesla.com"
+      ]
+    },
+    {
+      "id": "cmp_intel",
+      "canonical_name": "인텔",
+      "canonical_name_en": "Intel",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Intel",
+        "인텔코리아"
+      ],
+      "email_domains": [
+        "intel.com"
+      ]
+    },
+    {
+      "id": "cmp_amd",
+      "canonical_name": "AMD",
+      "canonical_name_en": "AMD",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "에이엠디",
+        "AMD코리아"
+      ],
+      "email_domains": [
+        "amd.com"
+      ]
+    },
+    {
+      "id": "cmp_qualcomm",
+      "canonical_name": "퀄컴",
+      "canonical_name_en": "Qualcomm",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Qualcomm",
+        "퀄컴코리아"
+      ],
+      "email_domains": [
+        "qualcomm.com",
+        "qti.qualcomm.com"
+      ]
+    },
+    {
+      "id": "cmp_tsmc",
+      "canonical_name": "TSMC",
+      "canonical_name_en": "TSMC",
+      "category": "tech_global",
+      "country_code": "TW",
+      "aliases": [
+        "티에스엠씨"
+      ],
+      "email_domains": [
+        "tsmc.com"
+      ]
+    },
+    {
+      "id": "cmp_asml",
+      "canonical_name": "ASML",
+      "canonical_name_en": "ASML",
+      "category": "tech_global",
+      "country_code": "NL",
+      "aliases": [
+        "ASML코리아",
+        "에이에스엠엘"
+      ],
+      "email_domains": [
+        "asml.com"
+      ]
+    },
+    {
+      "id": "cmp_cisco",
+      "canonical_name": "시스코",
+      "canonical_name_en": "Cisco",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Cisco",
+        "시스코코리아",
+        "시스코시스템즈"
+      ],
+      "email_domains": [
+        "cisco.com"
+      ]
+    },
+    {
+      "id": "cmp_adobe",
+      "canonical_name": "어도비",
+      "canonical_name_en": "Adobe",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Adobe",
+        "어도비코리아"
+      ],
+      "email_domains": [
+        "adobe.com"
+      ]
+    },
+    {
+      "id": "cmp_netflix",
+      "canonical_name": "넷플릭스",
+      "canonical_name_en": "Netflix",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Netflix",
+        "넷플",
+        "넷플릭스코리아"
+      ],
+      "email_domains": [
+        "netflix.com"
+      ]
+    },
+    {
+      "id": "cmp_uber",
+      "canonical_name": "우버",
+      "canonical_name_en": "Uber",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Uber",
+        "우버코리아",
+        "우티",
+        "UT"
+      ],
+      "email_domains": [
+        "uber.com"
+      ]
+    },
+    {
+      "id": "cmp_airbnb",
+      "canonical_name": "에어비앤비",
+      "canonical_name_en": "Airbnb",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Airbnb",
+        "에어비앤비코리아"
+      ],
+      "email_domains": [
+        "airbnb.com"
+      ]
+    },
+    {
+      "id": "cmp_stripe",
+      "canonical_name": "Stripe",
+      "canonical_name_en": "Stripe",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "스트라이프"
+      ],
+      "email_domains": [
+        "stripe.com"
+      ]
+    },
+    {
+      "id": "cmp_notion",
+      "canonical_name": "Notion",
+      "canonical_name_en": "Notion",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "노션",
+        "노션코리아"
+      ],
+      "email_domains": [
+        "makenotion.com",
+        "notion.so"
+      ]
+    },
+    {
+      "id": "cmp_figma",
+      "canonical_name": "Figma",
+      "canonical_name_en": "Figma",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "피그마"
+      ],
+      "email_domains": [
+        "figma.com"
+      ]
+    },
+    {
+      "id": "cmp_atlassian",
+      "canonical_name": "아틀라시안",
+      "canonical_name_en": "Atlassian",
+      "category": "tech_global",
+      "country_code": "AU",
+      "aliases": [
+        "Atlassian",
+        "Jira"
+      ],
+      "email_domains": [
+        "atlassian.com"
+      ]
+    },
+    {
+      "id": "cmp_datadog",
+      "canonical_name": "데이터독",
+      "canonical_name_en": "Datadog",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Datadog",
+        "데이터독코리아"
+      ],
+      "email_domains": [
+        "datadoghq.com"
+      ]
+    },
+    {
+      "id": "cmp_snowflake",
+      "canonical_name": "스노우플레이크",
+      "canonical_name_en": "Snowflake",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Snowflake",
+        "스노우플레이크코리아"
+      ],
+      "email_domains": [
+        "snowflake.com"
+      ]
+    },
+    {
+      "id": "cmp_databricks",
+      "canonical_name": "데이터브릭스",
+      "canonical_name_en": "Databricks",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Databricks",
+        "데이터브릭스코리아"
+      ],
+      "email_domains": [
+        "databricks.com"
+      ]
+    },
+    {
+      "id": "cmp_cloudflare",
+      "canonical_name": "클라우드플레어",
+      "canonical_name_en": "Cloudflare",
+      "category": "tech_global",
+      "country_code": "US",
+      "aliases": [
+        "Cloudflare"
+      ],
+      "email_domains": [
+        "cloudflare.com"
+      ]
+    },
+    {
+      "id": "cmp_accenture",
+      "canonical_name": "액센츄어",
+      "canonical_name_en": "Accenture",
+      "category": "consulting_accounting",
+      "country_code": "IE",
+      "aliases": [
+        "Accenture",
+        "액센츄어코리아"
+      ],
+      "email_domains": [
+        "accenture.com"
+      ]
+    },
+    {
+      "id": "cmp_kearney",
+      "canonical_name": "커니",
+      "canonical_name_en": "Kearney",
+      "category": "consulting_accounting",
+      "country_code": "US",
+      "aliases": [
+        "AT커니",
+        "A.T. Kearney",
+        "Kearney"
+      ],
+      "email_domains": [
+        "kearney.com"
+      ]
+    },
+    {
+      "id": "cmp_oliver_wyman",
+      "canonical_name": "올리버와이만",
+      "canonical_name_en": "Oliver Wyman",
+      "category": "consulting_accounting",
+      "country_code": "US",
+      "aliases": [
+        "Oliver Wyman",
+        "OW"
+      ],
+      "email_domains": [
+        "oliverwyman.com"
+      ]
+    },
+    {
+      "id": "cmp_loreal",
+      "canonical_name": "로레알코리아",
+      "canonical_name_en": "L'Oreal Korea",
+      "category": "consumer_fnb_fashion",
+      "country_code": "FR",
+      "aliases": [
+        "로레알",
+        "L'Oreal",
+        "Loreal"
+      ],
+      "email_domains": [
+        "loreal.com"
+      ]
+    },
+    {
+      "id": "cmp_pg",
+      "canonical_name": "한국P&G",
+      "canonical_name_en": "Procter & Gamble Korea",
+      "category": "consumer_fnb_fashion",
+      "country_code": "US",
+      "aliases": [
+        "P&G",
+        "피앤지",
+        "피엔지"
+      ],
+      "email_domains": [
+        "pg.com"
+      ]
+    },
+    {
+      "id": "cmp_nike_kr",
+      "canonical_name": "나이키코리아",
+      "canonical_name_en": "Nike Korea",
+      "category": "consumer_fnb_fashion",
+      "country_code": "US",
+      "aliases": [
+        "나이키",
+        "Nike"
+      ],
+      "email_domains": [
+        "nike.com"
+      ]
+    },
+    {
+      "id": "cmp_bmw_kr",
+      "canonical_name": "BMW코리아",
+      "canonical_name_en": "BMW Korea",
+      "category": "conglomerate_auto",
+      "country_code": "DE",
+      "aliases": [
+        "BMW",
+        "비엠더블유코리아"
+      ],
+      "email_domains": [
+        "bmw.co.kr",
+        "bmw.com"
+      ]
+    },
+    {
+      "id": "cmp_benz_kr",
+      "canonical_name": "메르세데스-벤츠 코리아",
+      "canonical_name_en": "Mercedes-Benz Korea",
+      "category": "conglomerate_auto",
+      "country_code": "DE",
+      "aliases": [
+        "벤츠코리아",
+        "벤츠",
+        "Mercedes-Benz"
+      ],
+      "email_domains": [
+        "mercedes-benz.com"
+      ]
+    },
+    {
+      "id": "cmp_skku",
+      "canonical_name": "성균관대학교",
+      "canonical_name_en": "Sungkyunkwan University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "성균관대",
+        "성대",
+        "SKKU"
+      ],
+      "email_domains": [
+        "skku.edu"
+      ]
+    },
+    {
+      "id": "cmp_hanyang",
+      "canonical_name": "한양대학교",
+      "canonical_name_en": "Hanyang University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "한양대",
+        "HYU"
+      ],
+      "email_domains": [
+        "hanyang.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_sogang",
+      "canonical_name": "서강대학교",
+      "canonical_name_en": "Sogang University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "서강대"
+      ],
+      "email_domains": [
+        "sogang.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_cau",
+      "canonical_name": "중앙대학교",
+      "canonical_name_en": "Chung-Ang University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "중앙대",
+        "중대",
+        "CAU"
+      ],
+      "email_domains": [
+        "cau.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_khu",
+      "canonical_name": "경희대학교",
+      "canonical_name_en": "Kyung Hee University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "경희대",
+        "KHU"
+      ],
+      "email_domains": [
+        "khu.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_ewha",
+      "canonical_name": "이화여자대학교",
+      "canonical_name_en": "Ewha Womans University",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "이화여대",
+        "이대",
+        "Ewha"
+      ],
+      "email_domains": [
+        "ewha.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_postech",
+      "canonical_name": "포항공과대학교",
+      "canonical_name_en": "POSTECH",
+      "category": "university_education",
+      "country_code": "KR",
+      "aliases": [
+        "포스텍",
+        "포항공대",
+        "POSTECH"
+      ],
+      "email_domains": [
+        "postech.ac.kr"
+      ]
+    },
+    {
+      "id": "cmp_donga_ilbo",
+      "canonical_name": "동아일보",
+      "canonical_name_en": "The Dong-A Ilbo",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "동아닷컴",
+        "채널A"
+      ],
+      "email_domains": [
+        "donga.com"
+      ]
+    },
+    {
+      "id": "cmp_joongang_ilbo",
+      "canonical_name": "중앙일보",
+      "canonical_name_en": "Korea JoongAng Daily",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "중앙데일리"
+      ],
+      "email_domains": [
+        "joongang.co.kr"
+      ],
+      "shared_group_domains": [
+        "joongang.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_hani",
+      "canonical_name": "한겨레",
+      "canonical_name_en": "Hankyoreh",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "한겨레신문"
+      ],
+      "email_domains": [
+        "hani.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_yna",
+      "canonical_name": "연합뉴스",
+      "canonical_name_en": "Yonhap News Agency",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "연합",
+        "연합뉴스TV",
+        "YNA"
+      ],
+      "email_domains": [
+        "yna.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_ytn",
+      "canonical_name": "YTN",
+      "canonical_name_en": "YTN",
+      "category": "entertainment_media",
+      "country_code": "KR",
+      "aliases": [
+        "와이티엔"
+      ],
+      "email_domains": [
+        "ytn.co.kr"
+      ]
+    },
+    {
+      "id": "cmp_moef",
+      "canonical_name": "기획재정부",
+      "canonical_name_en": "Ministry of Economy and Finance",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "기재부",
+        "MOEF"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_msit",
+      "canonical_name": "과학기술정보통신부",
+      "canonical_name_en": "Ministry of Science and ICT",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "과기정통부",
+        "과기부",
+        "MSIT"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_motie",
+      "canonical_name": "산업통상자원부",
+      "canonical_name_en": "Ministry of Trade, Industry and Energy",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "산업부",
+        "산자부",
+        "MOTIE"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_molit",
+      "canonical_name": "국토교통부",
+      "canonical_name_en": "Ministry of Land, Infrastructure and Transport",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "국토부",
+        "MOLIT"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_mohw",
+      "canonical_name": "보건복지부",
+      "canonical_name_en": "Ministry of Health and Welfare",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "복지부",
+        "MOHW"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_mss",
+      "canonical_name": "중소벤처기업부",
+      "canonical_name_en": "Ministry of SMEs and Startups",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "중기부",
+        "MSS"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_fsc",
+      "canonical_name": "금융위원회",
+      "canonical_name_en": "Financial Services Commission",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "금융위",
+        "FSC"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_ftc",
+      "canonical_name": "공정거래위원회",
+      "canonical_name_en": "Korea Fair Trade Commission",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "공정위",
+        "KFTC"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_nts",
+      "canonical_name": "국세청",
+      "canonical_name_en": "National Tax Service",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "NTS"
+      ],
+      "email_domains": [
+        "nts.go.kr",
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_kipo",
+      "canonical_name": "특허청",
+      "canonical_name_en": "Korean Intellectual Property Office",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "KIPO"
+      ],
+      "email_domains": [
+        "korea.kr"
+      ],
+      "shared_group_domains": [
+        "korea.kr"
+      ]
+    },
+    {
+      "id": "cmp_seoul_city",
+      "canonical_name": "서울특별시청",
+      "canonical_name_en": "Seoul Metropolitan Government",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "서울시청",
+        "서울시"
+      ],
+      "email_domains": [
+        "seoul.go.kr"
+      ]
+    },
+    {
+      "id": "cmp_gyeonggi_gov",
+      "canonical_name": "경기도청",
+      "canonical_name_en": "Gyeonggi Provincial Government",
+      "category": "government_ministry",
+      "country_code": "KR",
+      "aliases": [
+        "경기도"
+      ],
+      "email_domains": [
+        "gg.go.kr"
+      ]
+    }
+  ]
+}
