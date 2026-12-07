@@ -16,7 +16,11 @@ Zero external dependencies (Python 3.9+ stdlib only).
    - --gleif-csv         : GLEIF Global LEI Golden Copy CSV (2.5M+ active global legal entities)
    - --uk-ch-csv         : UK Companies House BasicCompanyData CSV (active companies)
    - --jp-nta-csv        : Japan NTA Corporate Number CSV (houjin-bangou.nta.go.jp)
+   - --sg-acra-csv       : Singapore ACRA Registered Entities CSV (data.gov.sg)
+   - --fr-sirene-csv     : France INSEE SIRENE StockUniteLegale CSV (data.gouv.fr)
    - --esco-csv          : EU ESCO occupations_<lang>.csv (28-language job titles)
+   - --kr-mois-csv       : Korea MOIS Public Position/Rank Code CSV (code.go.kr)
+   - --kr-keis-csv       : Korea KEIS Occupation/Job Title CSV (keis.or.kr)
 
 Examples:
   # Fetch all zero-key online sources at once
@@ -88,6 +92,8 @@ SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 DART_CORPCODE_URL = "https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key={api_key}"
 
 JP_CORP_AFFIX_RE = re.compile(r"(株式会社|有限会社|合同会社|合資会社|合名会社|一般社団法人|公益財団法人)")
+SG_CORP_AFFIX_RE = re.compile(r"\b(pte\.?\s*ltd\.?|private\s+limited|limited|ltd\.?|llp)\s*$", re.IGNORECASE)
+FR_CORP_AFFIX_RE = re.compile(r"\b(s\.a\.s\.u\.?|sasu|s\.a\.s\.?|sas|s\.a\.r\.l\.?|sarl|eurl|s\.a\.?|snc|sci)\s*$", re.IGNORECASE)
 
 
 def _http_get(url: str, accept: str = "*/*", timeout: int = 60) -> bytes:
@@ -512,6 +518,190 @@ def import_esco_csv(csv_path: Path, gen_dir: Path, lang: str = "en") -> Path:
     return out_path
 
 
+def import_sg_acra_csv(csv_path: Path, gen_dir: Path, max_rows: int = 0) -> Path:
+    """Import Singapore ACRA Entities Registered with ACRA CSV (data.gov.sg)."""
+    companies = []
+    with _open_csv_auto_encoding(csv_path, ("utf-8-sig", "utf-8", "latin-1")) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            status = (row.get("entity_status_description") or row.get("entity_status") or "").strip().lower()
+            if status and not any(ok in status for ok in ("live", "registered", "active")):
+                continue
+            uen = (row.get("uen") or "").strip()
+            raw_name = (row.get("entity_name") or "").strip()
+            if not raw_name:
+                continue
+            display = raw_name.title() if raw_name.isupper() else raw_name
+            cleaned = SG_CORP_AFFIX_RE.sub("", display).strip(" ,.-") or display
+            companies.append(
+                {
+                    "id": f"cmp_sg_{uen or slugify_id('sg', cleaned)}",
+                    "canonical_name": cleaned,
+                    "canonical_name_en": cleaned,
+                    "legal_name": raw_name,
+                    "category": "conglomerate_general",
+                    "country_code": "SG",
+                    "source_tier": 2,
+                    "aliases": [],
+                    "email_domains": [],
+                }
+            )
+            if max_rows and len(companies) >= max_rows:
+                break
+
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    out_path = gen_dir / "sg_companies_acra.json"
+    out_path.write_text(
+        json.dumps({"schema_version": "2.0.0", "pack_id": "sg_acra", "count": len(companies), "companies": companies}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[SG ACRA] Imported {len(companies)} live Singapore entities -> {out_path}")
+    return out_path
+
+
+def import_fr_sirene_csv(csv_path: Path, gen_dir: Path, max_rows: int = 0) -> Path:
+    """Import France INSEE SIRENE StockUniteLegale CSV (data.gouv.fr)."""
+    companies = []
+    with _open_csv_auto_encoding(csv_path, ("utf-8-sig", "utf-8", "latin-1")) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            etat = (row.get("etatAdministratifUniteLegale") or "A").strip().upper()
+            if etat != "A":  # 'A' = Active, 'C' = Cessée
+                continue
+            siren = (row.get("siren") or "").strip()
+            raw_name = (row.get("denominationUniteLegale") or "").strip()
+            if not raw_name or raw_name == "[ND]":
+                continue
+            display = raw_name.title() if raw_name.isupper() else raw_name
+            cleaned = FR_CORP_AFFIX_RE.sub("", display).strip(" ,.-") or display
+
+            aliases = []
+            ambiguous_aliases = []
+            for extra_col in ("sigleUniteLegale", "denominationUsuelle1UniteLegale"):
+                val = (row.get(extra_col) or "").strip()
+                if val and val != "[ND]" and val.lower() != cleaned.lower():
+                    if len(val) <= 2:
+                        ambiguous_aliases.append(val)
+                    else:
+                        aliases.append(val)
+
+            companies.append(
+                {
+                    "id": f"cmp_fr_{siren or slugify_id('fr', cleaned)}",
+                    "canonical_name": cleaned,
+                    "canonical_name_en": cleaned,
+                    "legal_name": raw_name,
+                    "category": "conglomerate_general",
+                    "country_code": "FR",
+                    "source_tier": 2,
+                    "aliases": sorted(set(aliases)),
+                    "ambiguous_aliases": sorted(set(ambiguous_aliases)),
+                    "email_domains": [],
+                }
+            )
+            if max_rows and len(companies) >= max_rows:
+                break
+
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    out_path = gen_dir / "fr_companies_sirene.json"
+    out_path.write_text(
+        json.dumps({"schema_version": "2.0.0", "pack_id": "fr_insee_sirene", "count": len(companies), "companies": companies}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[FR INSEE SIRENE] Imported {len(companies)} active French entities -> {out_path}")
+    return out_path
+
+
+def import_kr_mois_csv(csv_path: Path, gen_dir: Path) -> Path:
+    """Import Korea MOIS (행정안전부 행정표준코드 code.go.kr) public position/rank CSV."""
+    titles = []
+    seen = set()
+    with _open_csv_auto_encoding(csv_path, ("cp949", "euc-kr", "utf-8-sig", "utf-8")) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            abolished = (row.get("폐지여부") or row.get("사용여부") or "").strip()
+            if abolished in ("폐지", "N", "n", "미사용"):
+                continue
+            code = (row.get("직위코드") or row.get("직급코드") or row.get("코드") or "").strip()
+            name = (row.get("직위명") or row.get("직급명") or row.get("코드명") or "").strip()
+            if not name or name in seen:
+                continue
+            seen.add(name)
+            titles.append(
+                {
+                    "id": f"ttl_mois_{code or slugify_id('mois', name)}",
+                    "canonical_title": name,
+                    "localizations": {"ko": name},
+                    "category": "public",
+                    "seniority_level": 5,
+                    "aliases": [f"{name}님"],
+                }
+            )
+
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    out_path = gen_dir / "kr_titles_mois.json"
+    out_path.write_text(
+        json.dumps({"schema_version": "2.0.0", "pack_id": "kr_mois_public", "count": len(titles), "job_titles": titles}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[KR MOIS] Imported {len(titles)} public positions/ranks -> {out_path}")
+    return out_path
+
+
+def import_kr_keis_csv(csv_path: Path, gen_dir: Path) -> Path:
+    """Import Korea KEIS (한국고용정보원 keis.or.kr) occupation/job title CSV."""
+    titles = []
+    total_aliases = 0
+    seen = set()
+    with _open_csv_auto_encoding(csv_path, ("cp949", "euc-kr", "utf-8-sig", "utf-8")) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            code = (row.get("직업코드") or row.get("직무코드") or row.get("코드") or "").strip()
+            name = (row.get("직업명") or row.get("직무명") or row.get("세분류명") or row.get("명칭") or "").strip()
+            if not name or name in seen:
+                continue
+            seen.add(name)
+            raw_syn = (row.get("유사직업명") or row.get("관련직업명") or row.get("동의어") or "").strip()
+            aliases = sorted(
+                {
+                    a.strip()
+                    for a in re.split(r"[,/|;\n]+", raw_syn)
+                    if a.strip() and a.strip() != name
+                }
+            )
+            total_aliases += len(aliases)
+            titles.append(
+                {
+                    "id": f"ttl_keis_{code or slugify_id('keis', name)}",
+                    "canonical_title": name,
+                    "localizations": {"ko": name},
+                    "category": "role",
+                    "seniority_level": 4,
+                    "aliases": aliases,
+                }
+            )
+
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    out_path = gen_dir / "kr_titles_keis.json"
+    out_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "2.0.0",
+                "pack_id": "kr_keis_occupations",
+                "count": len(titles),
+                "total_aliases": total_aliases,
+                "job_titles": titles,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"[KR KEIS] Imported {len(titles)} occupations ({total_aliases} aliases) -> {out_path}")
+    return out_path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sheetly Mobile Unified Global & Regional Data Source Fetcher")
     parser.add_argument(
@@ -527,8 +717,12 @@ def main() -> None:
     parser.add_argument("--gleif-csv", type=Path, help="Local GLEIF Global LEI Golden Copy CSV path")
     parser.add_argument("--uk-ch-csv", type=Path, help="Local UK Companies House BasicCompanyData CSV path")
     parser.add_argument("--jp-nta-csv", type=Path, help="Local Japan NTA Corporate Number CSV path")
+    parser.add_argument("--sg-acra-csv", type=Path, help="Local Singapore ACRA Registered Entities CSV path")
+    parser.add_argument("--fr-sirene-csv", type=Path, help="Local France INSEE SIRENE StockUniteLegale CSV path")
     parser.add_argument("--esco-csv", type=Path, help="Local EU ESCO occupations_<lang>.csv path")
     parser.add_argument("--esco-lang", default="en", help="Language code for --esco-csv (e.g. en, de, fr, es)")
+    parser.add_argument("--kr-mois-csv", type=Path, help="Local Korea MOIS (행정안전부) position/rank code CSV path")
+    parser.add_argument("--kr-keis-csv", type=Path, help="Local Korea KEIS (한국고용정보원) occupation CSV path")
     parser.add_argument("--max-rows", type=int, default=0, help="Optional cap on imported CSV rows (0 = unlimited)")
     parser.add_argument("--raw-dir", type=Path, default=RAW_DIR)
     parser.add_argument("--gen-dir", type=Path, default=GEN_DIR)
@@ -560,8 +754,20 @@ def main() -> None:
     if args.jp_nta_csv:
         import_jp_nta_csv(args.jp_nta_csv, args.gen_dir, max_rows=args.max_rows)
         ran = True
+    if args.sg_acra_csv:
+        import_sg_acra_csv(args.sg_acra_csv, args.gen_dir, max_rows=args.max_rows)
+        ran = True
+    if args.fr_sirene_csv:
+        import_fr_sirene_csv(args.fr_sirene_csv, args.gen_dir, max_rows=args.max_rows)
+        ran = True
     if args.esco_csv:
         import_esco_csv(args.esco_csv, args.gen_dir, lang=args.esco_lang)
+        ran = True
+    if args.kr_mois_csv:
+        import_kr_mois_csv(args.kr_mois_csv, args.gen_dir)
+        ran = True
+    if args.kr_keis_csv:
+        import_kr_keis_csv(args.kr_keis_csv, args.gen_dir)
         ran = True
 
     if not ran:

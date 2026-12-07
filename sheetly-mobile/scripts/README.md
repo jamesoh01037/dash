@@ -50,11 +50,35 @@ python3 sheetly-mobile/scripts/fetch_data_sources.py \
   --jp-nta-csv sheetly-mobile/data/raw/00_zenkoku_all.csv
 ```
 
+### 🇸🇬 싱가포르 ACRA 등록 법인 (`data.gov.sg`)
+```bash
+python3 sheetly-mobile/scripts/fetch_data_sources.py \
+  --sg-acra-csv sheetly-mobile/data/raw/acra_entities.csv
+```
+
+### 🇫🇷 프랑스 INSEE SIRENE (`StockUniteLegale` CSV)
+```bash
+python3 sheetly-mobile/scripts/fetch_data_sources.py \
+  --fr-sirene-csv sheetly-mobile/data/raw/StockUniteLegale.csv
+```
+
 ### 🇪🇺 EU ESCO 다국어 직책 (28개 언어: `en`, `de`, `fr`, `es` 등)
 ```bash
 python3 sheetly-mobile/scripts/fetch_data_sources.py \
   --esco-csv sheetly-mobile/data/raw/occupations_de.csv \
   --esco-lang de
+```
+
+### 🇰🇷 한국 행정안전부 공공 직위·직급 코드표 (`code.go.kr`)
+```bash
+python3 sheetly-mobile/scripts/fetch_data_sources.py \
+  --kr-mois-csv sheetly-mobile/data/raw/mois_positions.csv
+```
+
+### 🇰🇷 한국고용정보원 직업·직무 명칭 (`keis.or.kr`)
+```bash
+python3 sheetly-mobile/scripts/fetch_data_sources.py \
+  --kr-keis-csv sheetly-mobile/data/raw/keis_occupations.csv
 ```
 
 ---
