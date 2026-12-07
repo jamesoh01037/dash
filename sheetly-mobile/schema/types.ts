@@ -90,6 +90,7 @@ export interface DomainEnrichmentCacheRecord {
   resolved_company_id?: string | null;
   resolved_name?: string | null;
   resolved_name_native?: string | null;
+  hq_address?: string | null;
   country_code?: string | null;
   category?: string | null;
   classification: EmailDomainClass;
@@ -289,6 +290,8 @@ export interface NormalizedContactOutput {
   /** Google People API `Person.organizations[]`에 바로 전송할 배열 */
   google_organizations_payload?: GoogleOrganizationPayload[];
   website?: string | null;
+  /** 도메인 JSON-LD/법인DB에서 추출된 본사(HQ) 대표 주소 (보조 정보) */
+  company_hq_address?: string | null;
   phones: NormalizedPhone[];
   emails: NormalizedEmail[];
   notes: string | null;

@@ -22,7 +22,18 @@ MOCK_PAGES = {
         <html><head>
           <title>Linear – Plan and build products</title>
           <script type="application/ld+json">
-            {"@context":"https://schema.org","@type":"Organization","name":"Linear"}
+            {
+              "@context":"https://schema.org",
+              "@type":"Organization",
+              "name":"Linear",
+              "address":{
+                "@type":"PostalAddress",
+                "streetAddress":"440 N Barranca Ave",
+                "addressLocality":"San Francisco",
+                "addressRegion":"CA",
+                "addressCountry":"US"
+              }
+            }
           </script>
         </head></html>
     """,
@@ -49,6 +60,7 @@ class TestDomainEnrichmentCache(unittest.TestCase):
     def test_html_metadata_priority(self) -> None:
         m1 = parse_html_metadata(MOCK_PAGES["linear.app"])
         self.assertEqual(m1["resolved_name"], "Linear")
+        self.assertEqual(m1["hq_address"], "440 N Barranca Ave, San Francisco, CA, US")
         self.assertEqual(m1["classification"], "corporate")
         self.assertGreaterEqual(m1["confidence"], 0.90)
 
@@ -124,6 +136,7 @@ class TestDomainEnrichmentCache(unittest.TestCase):
             r1, r2 = res["results"]
 
             self.assertEqual(r1["company"], "Linear")
+            self.assertEqual(r1["company_hq_address"], "440 N Barranca Ave, San Francisco, CA, US")
             self.assertEqual(r1["job_title"], "PM")
             self.assertEqual(r1["meta"]["confidence"], "high")
             self.assertFalse(r1["meta"]["needs_review"])

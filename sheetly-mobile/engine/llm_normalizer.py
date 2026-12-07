@@ -126,6 +126,7 @@ def deterministic_normalize_one(
             "additional_organizations": [],
             "google_organizations_payload": [],
             "website": None,
+            "company_hq_address": None,
             "phones": [{k: v for k, v in p.items() if k != "needs_country_hint"} for p in item["phones"]],
             "emails": [
                 {
@@ -435,6 +436,7 @@ def deterministic_normalize_one(
         "additional_organizations": additional_orgs,
         "google_organizations_payload": google_orgs_payload,
         "website": inferred_website,
+        "company_hq_address": (domain_enrichment or {}).get("hq_address"),
         "phones": [
             {k: v for k, v in p.items() if k != "needs_country_hint"}
             for p in item["phones"]

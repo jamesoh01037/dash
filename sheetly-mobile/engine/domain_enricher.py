@@ -88,37 +88,58 @@ class _HeadMetadataParser(HTMLParser):
                 self.json_ld_blocks.append(block)
 
 
-def _extract_org_name_from_jsonld(blocks: list[str]) -> str | None:
+def _format_postal_address(addr: Any) -> str | None:
+    if isinstance(addr, str):
+        s = re.sub(r"\s+", " ", addr).strip()
+        return s if 4 <= len(s) <= 200 else None
+    if isinstance(addr, list) and addr:
+        return _format_postal_address(addr[0])
+    if isinstance(addr, dict):
+        parts = []
+        for k in ("streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry"):
+            v = addr.get(k)
+            if isinstance(v, dict):
+                v = v.get("name")
+            if isinstance(v, str) and v.strip():
+                parts.append(v.strip())
+        joined = ", ".join(parts)
+        return joined if 4 <= len(joined) <= 200 else None
+    return None
+
+
+def _extract_org_info_from_jsonld(blocks: list[str]) -> tuple[str | None, str | None]:
     target_types = {"organization", "corporation", "localbusiness", "educationalorganization", "governmentorganization"}
 
-    def _walk(node: Any) -> str | None:
+    def _walk(node: Any) -> tuple[str | None, str | None]:
         if isinstance(node, list):
             for item in node:
-                found = _walk(item)
-                if found:
-                    return found
+                name, addr = _walk(item)
+                if name or addr:
+                    return name, addr
         elif isinstance(node, dict):
             ntype = node.get("@type", "")
             types = [t.lower() for t in (ntype if isinstance(ntype, list) else [ntype]) if isinstance(t, str)]
-            if any(t in target_types for t in types) and isinstance(node.get("name"), str):
-                name = node["name"].strip()
-                if 1 < len(name) <= 80:
-                    return name
+            if any(t in target_types for t in types):
+                raw_name = node.get("name")
+                name = raw_name.strip() if isinstance(raw_name, str) and 1 < len(raw_name.strip()) <= 80 else None
+                addr = _format_postal_address(node.get("address"))
+                if name or addr:
+                    return name, addr
             if "@graph" in node:
                 return _walk(node["@graph"])
             if "publisher" in node:
                 return _walk(node["publisher"])
-        return None
+        return None, None
 
     for raw in blocks:
         try:
             data = json.loads(raw)
         except json.JSONDecodeError:
             continue
-        found = _walk(data)
-        if found:
-            return found
-    return None
+        name, addr = _walk(data)
+        if name or addr:
+            return name, addr
+    return None, None
 
 
 def _clean_brand_from_title(title: str | None) -> str | None:
@@ -141,7 +162,7 @@ def parse_html_metadata(html: str) -> dict[str, Any]:
     except Exception:
         pass
 
-    json_ld_name = _extract_org_name_from_jsonld(parser.json_ld_blocks)
+    json_ld_name, hq_address = _extract_org_info_from_jsonld(parser.json_ld_blocks)
     og_name = parser.og_site_name or parser.app_name
     http_title = parser.title
 
@@ -149,6 +170,7 @@ def parse_html_metadata(html: str) -> dict[str, Any]:
     if http_title and PARKED_PATTERNS.search(http_title):
         return {
             "resolved_name": None,
+            "hq_address": None,
             "classification": "parked_or_dead",
             "http_title": http_title,
             "og_site_name": og_name,
@@ -167,6 +189,7 @@ def parse_html_metadata(html: str) -> dict[str, Any]:
 
     return {
         "resolved_name": resolved,
+        "hq_address": hq_address,
         "classification": "corporate" if resolved else "unknown",
         "http_title": http_title,
         "og_site_name": og_name,
@@ -254,6 +277,7 @@ class DomainEnrichmentCache:
                 CREATE TABLE IF NOT EXISTS domain_enrichment_cache (
                     domain              TEXT PRIMARY KEY,
                     resolved_name       TEXT,
+                    hq_address          TEXT,
                     classification      TEXT NOT NULL DEFAULT 'unknown',
                     http_title          TEXT,
                     og_site_name        TEXT,
@@ -266,6 +290,10 @@ class DomainEnrichmentCache:
                 )
                 """
             )
+            # Safe migration for existing SQLite caches created before hq_address was added
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(domain_enrichment_cache)").fetchall()}
+            if "hq_address" not in cols:
+                conn.execute("ALTER TABLE domain_enrichment_cache ADD COLUMN hq_address TEXT")
 
     def get(self, domain: str) -> dict[str, Any] | None:
         d = domain.strip().lower()
@@ -296,12 +324,13 @@ class DomainEnrichmentCache:
             conn.execute(
                 """
                 INSERT INTO domain_enrichment_cache (
-                    domain, resolved_name, classification, http_title, og_site_name,
+                    domain, resolved_name, hq_address, classification, http_title, og_site_name,
                     json_ld_org_name, enrichment_source, confidence, hit_count,
                     last_checked_at, ttl_expires_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
                 ON CONFLICT(domain) DO UPDATE SET
                     resolved_name = excluded.resolved_name,
+                    hq_address = COALESCE(excluded.hq_address, domain_enrichment_cache.hq_address),
                     classification = excluded.classification,
                     http_title = excluded.http_title,
                     og_site_name = excluded.og_site_name,
@@ -315,6 +344,7 @@ class DomainEnrichmentCache:
                 (
                     d,
                     record.get("resolved_name"),
+                    record.get("hq_address"),
                     record.get("classification", "unknown"),
                     record.get("http_title"),
                     record.get("og_site_name"),
